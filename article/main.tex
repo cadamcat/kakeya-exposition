@@ -45,7 +45,7 @@
 \definecolor{codebg}{HTML}{F7F8FA}
 \definecolor{codeborder}{HTML}{CBD5E1}
 
-% Claim status badges (every substantive claim carries one of these four labels)
+% Claim status badges (the main claims carry one of these four labels)
 \newcommand{\tagclassical}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=classicalbg,colframe=classicalfg!35,arc=2pt]{\textcolor{classicalfg}{\textsf{\textbf{Classical}}}}}}
 \newcommand{\tagpaper}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=paperbg,colframe=paperfg!35,arc=2pt]{\textcolor{paperfg}{\textsf{\textbf{Paper claim}}}}}}
 \newcommand{\taglean}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=leanbg,colframe=leanfg!35,arc=2pt]{\textcolor{leanfg}{\textsf{\textbf{Stated in the Lean source}}}}}}
@@ -119,14 +119,14 @@
 \title{The Kakeya set conjecture in dimensions \texorpdfstring{$n \ge 4$}{n >= 4}\\[0.4em]
   \large OpenAI's 2026 preprints and their Lean statements}
 \author{Yao Xu}
-\date{Version 1.0, 24 December 2026}
+\date{Version 1.1, 24 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-Two OpenAI preprints released in autumn 2026 claim resolutions of the Euclidean Kakeya set conjecture in dimensions $n \ge 4$: a 175-page geometric proof for $n=4$ \kfoursrc{Theorem~1.1, p.~3}{109-114} (September~24, 2026) and a 59-page PDE proof of Sogge's Euclidean local smoothing conjecture in all dimensions $n \ge 2$ \lssrc{Theorem~1.1, p.~1}{29-33} (October~25, 2026), which implies the Kakeya maximal and Hausdorff-dimension conjectures \lssrc{Corollary~9.1, p.~27}{1524-1531} as well as global spherical and truncated-cone restriction \lssrc{Corollary~9.3, pp.~28--29}{1599-1611}, Bochner--Riesz means \lssrc{Theorem~10.1, p.~32}{1814-1821}, Stein's square function \lssrc{Theorem~11.1, p.~34}{1912-1917}, and paraboloid extension and Schr\"odinger local smoothing \lssrc{Corollary~12.1, p.~37}{2090-2107}. The October manuscript is accompanied by a Lean~4 formalization in \texttt{openai/math} (commit \texttt{25d68c07}) \cite{openai-math-repo}; the September manuscript is not formalized there. Neither manuscript is peer-reviewed, and we did not compile or check the Lean proof; MathDB records Problem~\#315983 as \emph{claimed solved, unverified} \cite{mathdb-315983}. This exposition separates established results from unverified claims using four explicit labels---{\lblClassical}, {\lblPaper}, {\lblLean}, and {\lblInterp}---compares the exact problem formulations across MathDB, both preprints, and Lean, explains the core mechanisms of both claimed proofs, maps the October manuscript to its Lean modules, and records structural discrepancies and open caveats.
+Two OpenAI preprints released in autumn 2026 claim resolutions of the Euclidean Kakeya set conjecture in dimensions $n \ge 4$: a 175-page geometric proof for $n=4$ \kfoursrc{Theorem~1.1, p.~3}{109-114} (September~24, 2026) and a 59-page PDE proof of Sogge's Euclidean local smoothing conjecture in all dimensions $n \ge 2$ \lssrc{Theorem~1.1, p.~1}{29-33} (October~25, 2026), which implies the Kakeya maximal and Hausdorff-dimension conjectures \lssrc{Corollary~9.1, p.~27}{1524-1531} as well as global spherical and truncated-cone restriction \lssrc{Corollary~9.3, pp.~28--29}{1599-1611}, Bochner--Riesz means \lssrc{Theorem~10.1, p.~32}{1814-1821}, Stein's square function \lssrc{Theorem~11.1, p.~34}{1912-1917}, and paraboloid extension and Schr\"odinger local smoothing \lssrc{Corollary~12.1, p.~37}{2090-2107}. The repository \texttt{openai/math} (commit \texttt{25d68c07}) contains a Lean~4 development of local smoothing and its consequences, including \texttt{kakeya}; its documentation names the October manuscript and a second preprint, on the three-dimensional wave equation, as accompanying papers \cite{openai-math-repo}. The September four-dimensional argument is not formalized there. Neither manuscript is peer-reviewed, and we did not compile or check the Lean proof; MathDB records Problem~\#315983 as \emph{claimed solved, unverified} \cite{mathdb-315983}. This exposition separates established results from unverified claims using four explicit labels---{\lblClassical}, {\lblPaper}, {\lblLean}, and {\lblInterp}---compares the exact problem formulations across MathDB, both preprints, and Lean, explains the core mechanisms of both claimed proofs, maps the October manuscript to its Lean modules, and records structural discrepancies and open caveats.
 \end{abstract}
 
 \tableofcontents

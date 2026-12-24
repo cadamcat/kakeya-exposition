@@ -45,7 +45,7 @@ Testing \eqref{eq:kakeya-maximal-conj} on $f = \mathbf{1}_{E_\delta}$ immediatel
   N_\delta f(x) = \sup_{T \ni x} \frac{1}{|T|} \int_T |f(y)| \dd y,
   \qquad x \in \RR^n,
 \end{equation}
-where the supremum runs over $1 \times \delta$ tubes containing $x$. By a projective duality transformation (Tao \cite{Tao1999}), the $L^n(\RR^n) \to L^n(S^{n-1})$ Kakeya maximal bound \eqref{eq:kakeya-maximal-conj} is equivalent to the $L^n(\RR^n) \to L^n(\RR^n)$ Nikodym maximal bound with the same $\delta^{-\varepsilon}$ loss {\tagclassical}.
+where the supremum runs over $1 \times \delta$ tubes containing $x$. Tao \cite[Theorem~4.10]{Tao1999} showed that the $L^n(\RR^n) \to L^n(S^{n-1})$ Kakeya maximal bound \eqref{eq:kakeya-maximal-conj} and the corresponding $L^n(\RR^n) \to L^n(\RR^n)$ Nikodym maximal bound are equivalent when each is assumed with an arbitrary $\delta^{-\varepsilon}$ loss: a projective transformation carries the Kakeya bound to the Nikodym bound, and a rescaling argument gives the converse with $\varepsilon$ replaced by $2\varepsilon$ {\tagclassical}.
 
 \subsection{The implication chain in harmonic analysis}\label{subsec:implication-chain}
 
@@ -53,14 +53,14 @@ Modern interest in Kakeya sets exploded after Fefferman's 1971 disproof of the b
 \[
   \mathcal{G}_\alpha f(x) = \left( \int_0^\infty |r \partial_r B_r^\alpha f(x)|^2 \frac{\dd r}{r} \right)^{1/2}.
 \]
-In parallel, Stein observed that curvature of a compact hypersurface $\Sigma \subset \RR^n$ (such as the unit sphere $S^{n-1}$, the compact paraboloid, or the truncated light cone in $\RR^{n+1}$) permits nontrivial $L^p(\RR^n) \to L^q(\Sigma)$ \emph{Fourier restriction} estimates, dual to \emph{extension} bounds $E_\Sigma : L^a(\Sigma) \to L^b(\RR^n)$. For the sphere $S^{n-1}$, Knapp cap examples show that $E : L^a(S^{n-1}) \to L^b(\RR^n)$ requires
+In parallel, Stein observed that curvature of a compact hypersurface $\Sigma \subset \RR^n$ (such as the unit sphere $S^{n-1}$, the compact paraboloid, or the truncated light cone in $\RR^{n+1}$) permits nontrivial $L^p(\RR^n) \to L^q(\Sigma)$ \emph{Fourier restriction} estimates, dual to \emph{extension} bounds $E_\Sigma : L^a(\Sigma) \to L^b(\RR^n)$. For the sphere $S^{n-1}$, boundedness of $E : L^a(S^{n-1}) \to L^b(\RR^n)$ requires
 \begin{equation}\label{eq:restriction-range}
   b > \pc := \frac{2n}{n-1},
   \qquad
   b \ge \frac{n+1}{n-1} a'
-  \quad\Bigl(\frac{1}{a} + \frac{1}{a'} = 1\Bigr),
+  \quad\Bigl(\frac{1}{a} + \frac{1}{a'} = 1\Bigr).
 \end{equation}
-and the \emph{restriction conjecture} posits boundedness throughout this range {\tagclassical}.
+The first condition comes from the constant density $g \equiv 1$, because the Fourier transform of surface measure decays only like $|x|^{-(n-1)/2}$; the second comes from Knapp caps \cite[Lecture~1]{Tao2004Restriction}. The \emph{restriction conjecture} posits boundedness throughout this range {\tagclassical}.
 
 At the apex of this network sits \emph{Sogge's local smoothing conjecture} (1991) for the Euclidean half-wave propagator $U(T) = e^{-\mathrm{i}T|D|}$ \cite{Sogge1991} {\tagclassical}. At any fixed nonzero time $T$, Peral \cite{Peral1980} and Miyachi \cite{Miyachi1980} proved that the sharp Sobolev regularity needed for $U(T) : W^{s,p}(\RR^n) \to L^p(\RR^n)$ ($p \ge 2$) is $s_{\mathrm{fixed}}(p) = (n-1)(\frac{1}{2} - \frac{1}{p})$. Motivated by Bourgain's circular maximal theorem \cite{Bourgain1986}, Sogge conjectured that averaging in time over $I = [1,2]$ saves almost $1/p$ derivatives for $p \ge \pc$:
 \begin{equation}\label{eq:sogge-classical}
@@ -70,11 +70,12 @@ At the apex of this network sits \emph{Sogge's local smoothing conjecture} (1991
 \end{equation}
 for all $2 \le p < \infty$ and $\varepsilon > 0$.
 
-Figure~\ref{fig:implication-chain} displays the classical web of implications connecting these problems {\tagclassical}:
+Figure~\ref{fig:implication-chain} displays the implications connecting these problems. All are classical except the arrow to Stein's square function, for which we rely on the October~25 manuscript:
 \begin{itemize}
-  \item \emph{Local smoothing $\implies$ Bochner--Riesz and Stein's square function}: averaging $U(T)$ against an oscillatory temporal weight isolates a thin frequency shell of width $\delta$ around $|\xi| = r$, translating local smoothing directly into uniform and maximal Bochner--Riesz bounds for $\alpha > \max\{0, n|1/p-1/2|-1/2\}$ \cite{Sogge1991,BHS2021} and Stein square-function bounds for $\alpha > \max\{1/2, n(1/2-1/p)\}$.
-  \item \emph{Local smoothing $\implies$ Bochner--Riesz $\implies$ Restriction}: Tao \cite{Tao1999} proved that the Bochner--Riesz conjecture implies the spherical restriction conjecture (via a focusing-shell linearization and $\varepsilon$-removal); local smoothing also implies local spherical extension directly by testing $M_N f = \int \psi(T) e^{\mathrm{i}NT} U(T) P_N f \dd T$ on an incoming spherical wave \lssrc{Lemma~9.2, p.~28}{1545-1591}. Spherical extension implies compact paraboloid extension by parabolic rescaling and truncated-cone extension by slicing, and paraboloid extension implies Schr\"odinger local smoothing \cite{LRS2013}.
-  \item \emph{Restriction $\implies$ Kakeya maximal $\implies$ Kakeya Hausdorff dimension}: randomizing signs on $\delta$-separated spherical caps (Beckner--Carbery--Semmes--Soria \cite{BCSS1989}, Bourgain \cite{Bourgain1991}) turns the $L^{\pc}$ spherical extension bound into an $L^{\pc/2} = L^{n/(n-1)}$ bound on $\sum_j a_j \mathbf{1}_{T_j}$, whose dual is the Kakeya maximal inequality \eqref{eq:kakeya-maximal-conj}, which in turn implies $\dimH(E) = n$ and (via projective transformation) the Nikodym maximal conjecture.
+  \item \emph{Local smoothing $\implies$ Bochner--Riesz}: averaging $U(T)$ against an oscillatory temporal weight isolates a thin frequency shell of width $\delta$ around $|\xi| = r$. This translates local smoothing into Bochner--Riesz bounds for $\alpha > \max\{0, n|1/p-1/2|-1/2\}$: uniform bounds for $1 \le p \le \infty$, and maximal bounds for $2 \le p < \infty$ \cite{Sogge1991,BHS2021} {\tagclassical}.
+  \item \emph{Local smoothing $\implies$ Stein's square function}: the October~25 manuscript derives the square-function bounds for $2 \le p < \infty$ and $\alpha > \max\{1/2, n(1/2-1/p)\}$ from its wave estimate \lssrc{Theorem~11.1, p.~34}{1912-1922}, combining the dyadic ranges of radii by a lemma that adapts work it credits to Seeger, to Jones, Seeger, and Wright, and to Guo, Roos, and Yung \lssrc{Lemma~11.3, p.~35}{1962-1970} {\tagpaper}. We do not know an earlier reference for the full implication.
+  \item \emph{Local smoothing $\implies$ Bochner--Riesz $\implies$ Restriction}: Tao \cite{Tao1999} proved that the Bochner--Riesz conjecture implies the spherical restriction conjecture (via a focusing-shell linearization and $\varepsilon$-removal), and also derived spherical restriction directly from the local smoothing conjecture through an estimate for the hyperplane Radon transform \cite[Theorems~6.1 and~6.2]{Tao1998} {\tagclassical}. The October~25 manuscript gives its own direct step to local spherical extension, which keeps track of the logarithm, by testing $M_N f = \int \psi(T) e^{\mathrm{i}NT} U(T) P_N f \dd T$ on an incoming spherical wave \lssrc{Lemma~9.2, p.~28}{1545-1591} {\tagpaper}. Spherical extension implies compact paraboloid extension by parabolic rescaling and truncated-cone extension by slicing \cite{Nicola2009}, and paraboloid extension implies Schr\"odinger local smoothing \cite{LRS2013} {\tagclassical}.
+  \item \emph{Restriction $\implies$ Kakeya maximal $\implies$ Kakeya Hausdorff dimension}: randomizing signs on $\delta$-separated spherical caps (Beckner--Carbery--Semmes--Soria \cite{BCSS1989}, Bourgain \cite{Bourgain1991}) turns the $L^{\pc}$ spherical extension bound into an $L^{\pc/2} = L^{n/(n-1)}$ bound on $\sum_j a_j \mathbf{1}_{T_j}$, whose dual is the Kakeya maximal inequality \eqref{eq:kakeya-maximal-conj}, which in turn implies $\dimH(E) = n$ and (via projective transformation) the Nikodym maximal conjecture {\tagclassical}.
 \end{itemize}
 Notably, every arrow in Figure~\ref{fig:implication-chain} runs \emph{downward}: proving Kakeya sets have full Hausdorff dimension does \emph{not} automatically yield the Kakeya maximal conjecture, restriction, or local smoothing, whereas proving Sogge's local smoothing conjecture yields the entire cascade {\taginterp}.
 
@@ -110,30 +111,31 @@ Notably, every arrow in Figure~\ref{fig:implication-chain} runs \emph{downward}:
     {\scriptsize projective equivalence with $K_\delta$}};
 
   \node[botbox, below=7mm of kmax, text width=7.6cm] (kset) {\textbf{Kakeya Set Conjecture} ($\dimH(F) = n$, $n \ge 2$; MathDB \#315983: $n \ge 4$)\\[-1pt]
-    {\scriptsize Sept~24 manuscript proves $n=4$ directly; Oct~25 manuscript \& Lean deduce all $n \ge 2$}};
+    {\scriptsize Sept~24 manuscript claims $n=4$ directly;}\\[-1pt]
+    {\scriptsize Oct~25 manuscript claims all $n \ge 2$}};
 
   \draw[arr] (ls.south west) -- (br.north);
   \draw[arr] (ls.south) -- (rest.north);
-  \draw[arr] (ls.south east) -- (sq.north);
+  \draw[arr, densely dotted] (ls.south east) -- (sq.north);
   \draw[arr, dashed] (br.east) -- node[above, font=\scriptsize] {Tao} (rest.west);
   \draw[arr] (rest.south) -- (kmax.north);
   \draw[arr] (rest.south west) -- (para.north east);
   \draw[arr] (kmax.east) -- (nik.west);
   \draw[arr] (kmax.south) -- (kset.north);
 \end{tikzpicture}
-\caption{Direction of implications in the classical harmonic-analysis hierarchy {\tagclassical}. OpenAI's September~24 preprint attacks the bottom node directly in $\RR^4$, whereas the October~25 preprint proves the top node in all $n \ge 2$ and cascades downward {\taginterp}.}
+\caption{Direction of implications in the harmonic-analysis hierarchy. The solid and dashed arrows are {\tagclassical}; the dotted arrow to Stein's square function is a {\tagpaper} \lssrc{Theorem~11.1, p.~34}{1912-1922}. OpenAI's September~24 preprint claims to prove the bottom node directly in $\RR^4$, whereas the October~25 preprint claims to prove the top node in all $n \ge 2$ and derives the nodes below it {\tagpaper}.}
 \label{fig:implication-chain}
 \end{figure}
 
 \subsection{Known results prior to autumn 2026}\label{subsec:known-results}
 
-Table~\ref{tab:history} summarizes the principal milestones prior to the two OpenAI preprints {\tagclassical}. In low dimensions, Davies \cite{Davies1971} proved $\dimH(E) = 2$ in $\RR^2$ and C\'ordoba \cite{Cordoba1977} established the planar $L^2$ Kakeya maximal estimate with sharp factor $(\log(1/\delta))^{1/2}$. In $\RR^3$, the Kakeya set conjecture resisted decades of partial progress (beginning with Wolff's $5/2$ bound and Katz--\L{}aba--Tao's improvement for Minkowski dimension \cite{KatzLabaTao2000}) until Wang and Zahl proved $\dimH(E) = \udimM(E) = 3$ for every Kakeya set in $\RR^3$ in February 2025 \cite{WangZahl2025}, later streamlined with Guth \cite{GuthWangZahl2026}.
+Table~\ref{tab:history} summarizes the principal milestones prior to the two OpenAI preprints {\tagclassical}. In low dimensions, Davies \cite{Davies1971} proved $\dimH(E) = 2$ in $\RR^2$ and C\'ordoba \cite{Cordoba1977} established the planar $L^2$ Kakeya maximal estimate with sharp factor $(\log(1/\delta))^{1/2}$. In $\RR^3$, the Kakeya set conjecture resisted decades of partial progress. The bound $(n+1)/2$, due to Drury and, in maximal form, to Christ, Duoandikoetxea, and Rubio de Francia, was improved slightly by Bourgain \cite{Bourgain1991} (see \cite[Figure~1]{KatzTao2000Survey}); Wolff \cite{Wolff1995} reached $5/2$ in $\RR^3$, and Katz, \L{}aba, and Tao \cite{KatzLabaTao2000} went slightly beyond $5/2$ for upper Minkowski dimension. The problem stayed open until Wang and Zahl proved $\dimH(E) = \udimM(E) = 3$ for every Kakeya set in $\RR^3$ in a February 2025 preprint \cite{WangZahl2025}, later streamlined with Guth \cite{GuthWangZahl2026}.
 
 In dimensions $n \ge 4$, four major methodological families drove steady lower bounds:
 \begin{enumerate}
   \item \emph{Geometric hairbrushes}: Wolff \cite{Wolff1995} introduced the hairbrush around a single tube, giving $\dimH(E) \ge (n+2)/2$ (so $\ge 3$ in $\RR^4$) and the corresponding maximal estimate.
-  \item \emph{Arithmetic combinatorics}: Bourgain \cite{Bourgain1999} linked tube incidences across slices to sum--difference bounds via Balog--Szemer\'edi--Gowers; Katz and Tao \cite{KatzTao2002} refined this into $\dimH(E) \ge (2-\sqrt{2})(n-4) + 3$, outperforming Wolff's bound for large $n$; \L{}aba and Tao \cite{LabaTao2001} pushed Minkowski dimension strictly above $(n+2)/2$ in medium dimensions.
-  \item \emph{Polynomial and multilinear methods}: Dvir \cite{Dvir2009} resolved the finite-field Kakeya conjecture in $\FF_q^n$ ($|E| \ge c_n q^n$) via the polynomial method. In $\RR^n$, the multilinear Kakeya theorem of Bennett--Carbery--Tao \cite{BennettCarberyTao2006}, its endpoint proof by Guth \cite{Guth2010}, and polynomial partitioning \cite{Guth2016} produced major restriction and Kakeya advances: Guth--Zahl \cite{GuthZahl2018}, Zahl \cite{Zahl2018}, and Katz--Rogers \cite{KatzRogers2018} established $\dimH(E) \ge 3 + 1/40$ in $\RR^4$ via polynomial Wolff axioms; Katz and Zahl \cite{KatzZahl2021} introduced the \emph{planebrush} to reach $\dimH(E) \ge 3.059$ (and maximal parameter $3.049$) in $\RR^4$; Hickman, Rogers, and Zhang \cite{HickmanRogersZhang2022} improved maximal bounds for $n=5$ and $n \ge 7$ and Hausdorff bounds for infinitely many $n$. In 2025--2026, Borges et al.\ \cite{BorgesEtAl2025} improved the 4D maximal parameter to $(159+\sqrt{145})/56 \approx 3.0543$, while Rai Choudhuri \cite{RaiChoudhuri2026} (bound $13/4$) and Wang--Zakharov \cite{WangZakharov2026} treated \emph{sticky} four-dimensional families.
+  \item \emph{Arithmetic combinatorics}: Bourgain \cite{Bourgain1999} linked tube incidences across slices to sum--difference bounds via Balog--Szemer\'edi--Gowers; Katz and Tao \cite{KatzTao2002} refined this into $\dimH(E) \ge (2-\sqrt{2})(n-4) + 3$, which improves on Wolff's bound for every $n \ge 5$; \L{}aba and Tao \cite{LabaTao2001} pushed the upper Minkowski dimension strictly above $(n+2)/2$ for $n \ge 4$.
+  \item \emph{Polynomial and multilinear methods}: Dvir \cite{Dvir2009} resolved the finite-field Kakeya conjecture in $\FF_q^n$ ($|E| \ge c_n q^n$) via the polynomial method. In $\RR^n$, the multilinear Kakeya theorem of Bennett--Carbery--Tao \cite{BennettCarberyTao2006}, its endpoint proof by Guth \cite{Guth2010}, and polynomial partitioning \cite{Guth2016} produced major restriction and Kakeya advances: Guth--Zahl \cite{GuthZahl2018}, Zahl \cite{Zahl2018}, and Katz--Rogers \cite{KatzRogers2018} established $\dimH(E) \ge 3 + 1/40$ in $\RR^4$ via polynomial Wolff axioms; Katz and Zahl \cite{KatzZahl2021} introduced the \emph{planebrush} to reach $\dimH(E) \ge 3.059$ (and maximal parameter $3.049$) in $\RR^4$; Hickman, Rogers, and Zhang \cite{HickmanRogersZhang2022} improved maximal bounds for $n=5$ and $n \ge 7$ and Hausdorff bounds for infinitely many $n$. In a 2025 preprint, Borges et al.\ \cite{BorgesEtAl2025} improved the 4D maximal parameter to $(159+\sqrt{145})/56 \approx 3.0543$. In a 2026 preprint, Rai Choudhuri \cite[Theorem~1]{RaiChoudhuri2026Bound} improved the Hausdorff bound in $\RR^4$ from $3.059$ to $3.0738\ldots$ by combining the planebrush argument with a stronger trilinear estimate. Rai Choudhuri \cite{RaiChoudhuri2026} (bound $13/4$) and Wang--Zakharov \cite{WangZakharov2026} treated \emph{sticky} four-dimensional families.
   \item \emph{Decoupling and wave local smoothing}: Mockenhaupt--Seeger--Sogge \cite{MSS1992,MSS1993} pioneered angular square-function methods; Wolff \cite{Wolff2000} used multiscale induction for large $p$; Heo--Nazarov--Seeger \cite{HeoNazarovSeeger2011} achieved lossless local smoothing for $n \ge 4$ and $p > 2(n-1)/(n-3)$; Bourgain--Demeter's $\ell^2$ cone decoupling theorem \cite{BourgainDemeter2015} gave local smoothing with $\varepsilon$-loss for $p \ge 2(n+1)/(n-1)$ in every dimension; and Guth--Wang--Zhang \cite{GWZ2020} settled Sogge's conjecture in $\RR^{2+1}$ at the critical exponent $p=4$ via a sharp cone square-function estimate. For $n \ge 3$, the critical exponent $\pc = 2n/(n-1)$ remained open.
 \end{enumerate}
 
@@ -151,7 +153,7 @@ In dimensions $n \ge 4$, four major methodological families drove steady lower b
 1977 & C\'ordoba \cite{Cordoba1977} & Sharp planar $L^2$ Kakeya maximal bound $(\log(1/\delta))^{1/2}$ & $n=2$ \\
 1991--93 & Sogge \cite{Sogge1991}; MSS \cite{MSS1992,MSS1993} & Formulation of local smoothing; initial smoothing gains for $p>2$ & $n=2$, FIOs \\
 1995 & Wolff \cite{Wolff1995} & Hairbrush bound $\dimH(E) \ge (n+2)/2$ (gives $3$ in $\RR^4$) & all $n \ge 3$ \\
-1999--02 & Bourgain \cite{Bourgain1999}; Katz--Tao \cite{KatzTao2002} & Arithmetic method: $\dimH(E) \ge (2-\sqrt{2})(n-4)+3$ & all $n \ge 4$ \\
+1999--02 & Bourgain \cite{Bourgain1999}; Katz--Tao \cite{KatzTao2002} & Arithmetic method: $\dimH(E) \ge (2-\sqrt{2})(n-4)+3$ & new for $n \ge 5$ \\
 2006--10 & BCT \cite{BennettCarberyTao2006}; Guth \cite{Guth2010} & Multilinear Kakeya theorem and endpoint via polynomial method & all $n \ge 2$ \\
 2009 & Dvir \cite{Dvir2009} & Finite-field Kakeya theorem $|E| \ge c_n q^n$ in $\FF_q^n$ & finite fields \\
 2015 & Bourgain--Demeter \cite{BourgainDemeter2015} & $\ell^2$ decoupling; local smoothing for $p \ge 2(n+1)/(n-1)$ & all $n \ge 2$ \\
@@ -159,9 +161,10 @@ In dimensions $n \ge 4$, four major methodological families drove steady lower b
 2020 & Guth--Wang--Zhang \cite{GWZ2020} & Sharp local smoothing in $\RR^{2+1}$ at critical $p=4$ & $n=2$ \\
 2021 & Katz--Zahl \cite{KatzZahl2021} & Planebrush: $\dimH(E) \ge 3.059$ (maximal parameter $3.049$) & $n=4$ \\
 2022 & Hickman--Rogers--Zhang \cite{HickmanRogersZhang2022} & Improved higher-dimensional maximal and Hausdorff bounds & $n=5$, $n \ge 7$ \\
-2025--26 & Wang--Zahl \cite{WangZahl2025}; GWZ \cite{GuthWangZahl2026} & Full resolution of the 3D Kakeya set conjecture: $\dimH(E) = 3$ & $n=3$ \\
+2025--26 & Wang--Zahl \cite{WangZahl2025}; GWZ \cite{GuthWangZahl2026} & Full resolution of the 3D Kakeya set conjecture: $\dimH(E) = 3$ (preprints) & $n=3$ \\
+2026 & Rai Choudhuri \cite{RaiChoudhuri2026Bound} & Planebrush with a stronger trilinear bound: $\dimH(E) \ge 3.0738\ldots$ (preprint) & $n=4$ \\
 \bottomrule
 \end{tabularx}
-\caption{Selected classical milestones on the Kakeya and local smoothing conjectures prior to OpenAI's autumn 2026 preprints {\tagclassical}.}
+\caption{Selected milestones on the Kakeya and local smoothing conjectures prior to OpenAI's autumn 2026 preprints {\tagclassical}.}
 \label{tab:history}
 \end{table}
