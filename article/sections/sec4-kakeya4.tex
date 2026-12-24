@@ -1,0 +1,116 @@
+\section{The Four-Dimensional Geometric Proof (September 24, 2026)}\label{sec:kakeya4}
+
+OpenAI's 175-page September~24 manuscript \cite{openai-kakeya4} attacks the Kakeya Hausdorff-dimension conjecture directly in $\RR^4$, without Fourier restriction or wave equations {\tagpaper}. Its conceptual lineage is geometric measure theory, multiscale induction on scales, real algebraic geometry, and additive combinatorics---closer in spirit to Katz--Zahl \cite{KatzZahl2021} and Wang--Zahl \cite{WangZahl2025,WangZahl2026Sticky} than to the October~25 PDE proof {\taginterp}. This section explains the architecture of the argument, its key lemmas, and its external dependencies.
+
+\subsection{Architecture of the contradiction}\label{subsec:k4-overview}
+
+Assume for contradiction that a Kakeya set $K \subset \RR^4$ satisfies $\dimH(K) < 4 - \sigma$ for some $\sigma > 0$ {\tagpaper}. Write lines in a bounded graph-slope chart of $\RR^4$ as $(t, y(t), w(t)) = (t, y_0 + tV, w_0 + tW)$ with $t \in [0,1]$, $y \in \RR^2$, and a single ``hidden'' coordinate $w \in \RR$. An observation at depth $r \in [0, L]$ records exact $(t, y)$ while binning the hidden coordinate $w$ at scale $a_r = N_0^{-r}$ ($N_0 \to \infty$).
+
+The proof operates through \emph{charts} \kfoursrc{Definition~2.8, pp.~12--13}{591-634}: on a time subinterval $I$ of length $q = N_0^{-h+o(1)}$, a moving spatial box centered along an affine line $y_c(t)$ with spatial matrix $D_c$ carries a quadratic polynomial test $P_c(t,y,w)$ that stays $O(a_r)$ on assigned trajectories throughout $I$, with controlled hidden derivative $\partial_w P_c$ and curvature $\partial_{ww} P_c$. A chart system is \emph{true} at depth $r$ if each chart captures incidence mass per unit time at least its spatial Jacobian $J_c = |\det D_c|$ times the typical observation density $n(r) = N_0^{-f(r)}$ (up to subpower factors $K_0 = N_0^{o(1)}$), and total selected mass is at least $K_0^{-1}$ (``substantial''). The \emph{horizon} $H(E)$ of an exact weighted problem $E$ is the infimum of time-cost exponents $h \ge 0$ over all true terminal systems \kfoursrc{Definition~2.14, p.~17}{881-890}.
+
+Figure~\ref{fig:k4-map} outlines the contradiction: Section~2 converts $\dimH(K) < 4 - \sigma$ into a weighted ``cap-class'' problem $E \in C(d)$ with density-growth exponent $d < 1$ and strictly positive horizon $H(E) > 0$; Sections~3--4 extract an extremal critical path with linear density profile $d_* < 1$, optimal time rate $k \in (0,1]$, and optimized \emph{narrowness} $\ell \in [0,\infty]$ measuring how much thinner the smaller spatial axis is than the time scale $q$; Sections~5--10 exclude every possible value of $\ell$ ($\ell = 0$, $0 < \ell < \infty$, and $\ell = \infty$) by constructing local chart improvements that lift back to contradict extremality \kfoursrc{Section~10.8, p.~168}{9038-9062}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=inkblue!70, fill=paperbg!45, rounded corners=2.5pt, align=center,
+              font=\footnotesize, inner sep=4.5pt},
+  branch/.style={box, text width=4.4cm, minimum height=14mm},
+  flow/.style={-{Latex[length=2.1mm]}, semithick, inkblue!85},
+  node distance=5.5mm and 4mm
+]
+  \node[box, text width=12.6cm] (red) {\textbf{Sec.~2 (Thm.~2.17):} Hypothetical $K\subset\RR^4$ with $\dimH K < 4-\sigma$ $\longrightarrow$ cap-class exact problem $E \in C(d)$ ($d<1$) with positive horizon $H(E) \ge \sigma/6 > 0$ (uses weighted 3D plank bound Lem.~2.15)};
+
+  \node[box, below=of red, text width=12.6cm] (crit) {\textbf{Secs.~3--4 (Lem.~3.3, Prop.~4.3):} Two-color algebraic-sheet matching $\implies$ terminal time extension $\implies$ extremal critical paths with linear profile $d_* < 1$, time rate $k \in (0,1]$, and optimized narrowness $\ell \in [0,\infty]$};
+
+  \node[branch, below=7mm of crit] (fin) {\textbf{Finite positive: $0 < \ell < \infty$}\\
+    {\scriptsize Secs.~7--9: scalar mesh projection; wide intervals or Heisenberg horizontal model $Y'\approx -Z+tv$ ($k=\ell$); $2k=1$ three-leg switch vs.\ $2k\ne 1$ bootstrap}};
+
+  \node[branch, left=of fin] (iso) {\textbf{Isotropic: $\ell = 0$}\\
+    {\scriptsize Secs.~5--6: scalar jets, velocity graph, switched-line conservativity, potential, 7-dir.\ conic degree restoration; yields scalar model $H=0$}};
+
+  \node[branch, right=of fin] (unb) {\textbf{Unbounded: $\ell = \infty$}\\
+    {\scriptsize Sec.~10: nested full-time localization, relative density cancellation, scalar projection $\implies$ horizon $\to 0$}};
+
+  \node[box, below=7mm of fin, text width=12.6cm] (upg) {\textbf{Sec.~4.5 (Prop.~4.11) \& Sec.~10.7:} Greedy coverage + posterior two-color matching $\implies$ recoverable atlas in original $N_0$-units with smaller horizon or excess narrowness $\implies$ \textbf{Contradiction}};
+
+  \draw[flow] (red) -- (crit);
+  \draw[flow] (crit.south) -- (fin.north);
+  \draw[flow] (crit.south) -- ++(0,-3.5mm) -| (iso.north);
+  \draw[flow] (crit.south) -- ++(0,-3.5mm) -| (unb.north);
+  \draw[flow] (fin.south) -- (upg.north);
+  \draw[flow] (iso.south) |- ([yshift=3.5mm]upg.north);
+  \draw[flow] (unb.south) |- ([yshift=3.5mm]upg.north);
+\end{tikzpicture}
+\caption{Contradiction architecture of the September~24 four-dimensional Kakeya manuscript \kfoursrc{Section~1.2, pp.~5--6}{202-284} {\tagpaper}.}
+\label{fig:k4-map}
+\end{figure}
+
+\subsection{Reduction from an arbitrary Kakeya set to positive horizon (Section~2)}\label{subsec:k4-reduction}
+
+The reduction handles completely arbitrary $K \subset \RR^4$ without measurable selection \kfoursrc{Theorem~2.17, p.~20}{1065-1072} {\tagpaper}:
+\begin{enumerate}
+  \item \emph{Finite slope selection via outer measure}: fix a bounded open slope chart $x(t) = b + ts$ ($s \in \RR^3$). Countable outer subadditivity selects one rational time subinterval (rescaled to $[0,1]$) and one integer intercept box on which the eligible slopes $S_0$ have positive outer Lebesgue measure $a > 0$. Covering $K$ by balls $\{B_i\}$ with $\sum_i r_i^{4-\sigma} \le 1$ and grouping them into dyadic shells $U_k$ ($2^{-k-1} < r_i \le 2^{-k}$) yields, again by outer subadditivity, a scale $\delta = 2^{-k}$ where the slopes $S_k \subset S_0$ admitting a witness spending time $\ge ck^{-2}$ in $U_k$ satisfy $|S_k|^* \ge c' a k^{-2}$. Choosing one witness per point of a maximal $\delta$-separated net in $S_k$ produces a finite set of $M$ lines satisfying $c k^{-2}\delta^{-3} \le M \le C\delta^{-3}$ \kfoursrc{Equation~(2.25), p.~21}{1113-1119}, without invoking measurable selection.
+  \item \emph{Smoothing and three exponent bounds}: smoothing all six intercept/slope coordinates at scale $\delta$ gives a tempered weighted exact problem \kfoursrc{Definition~2.1, p.~8}{357-394} with full three-slope density $\le Ck^2 \le K_0$ and conditional $y$-intercept density $\le C\delta^{-2}$. Homogenizing jointly over hidden depth $r \in [0,1]$ and 2D $V$-velocity depth $u \in [0,4]$, write $n(r,u) = N_0^{-f(r,u)}$ and $g(r,u) = r - f(r,u)$. Three bounds hold:
+  \[
+    g(1,0) \ge \sigma, \qquad g(0,0) \le 0, \qquad g(r,u) \le r + 2 - 2u.
+  \]
+  The first reflects the small observation volume $O(\delta^{\sigma-1})$ of the covering balls; the third comes from the $V$-marginal cap $N_0^{-2u}$ and $y$-intercept cap $\delta^{-2}$; the middle bound $g(0,0) \le 0$---and likewise the initial horizon upper bound $H(E) \le L$ \kfoursrc{Proposition~2.16, p.~18}{953-960}---uses the \emph{weighted full-time plank estimate} \kfoursrc{Lemma~2.15, pp.~17--18}{896-932}, imported directly from OpenAI's September~23 preprint on the 3D Kakeya maximal conjecture \cite{openai-kakeya3}.
+  \item \emph{Cap class and slope-volume obstruction}: maximizing $g(r,u) - Rr + Su$ on $[0,1]\times[0,4]$ selects $(r_0, u_0)$ with $r_0 > 0$, $u_0 < 4$, and $g(r_0,u_0) \ge \sigma/2$. Cropping to full-time $y$-boxes of side $N_0^{-u_0}$ produces a problem $E$ in the cap class $C(d)$ with $d = 1-R < 1$ and angular cap exponent $S > 0$ \kfoursrc{Definition~2.6, p.~11}{552-560}: refining hidden depth loses strictly less than one power of density per unit depth ($f(L)-f(r) \le d(L-r)$). Conversely, for any true terminal chart of time length $q$ and physical spatial Jacobian $J_{\mathrm{phys}}$, real quantifier elimination and $C^1$ semialgebraic cell decomposition \cite{BasuPollackRoy2006} select one eligible intercept $b(s)$ for each geometrically admissible slope $s \in \Sigma$. Because $\det D_s(b(s) + ts) = \det(Db(s) + t\,\mathrm{Id})$ is a monic cubic in $t$, removing small neighborhoods of its three roots leaves a large time set where $|\det DF_t(s)| \gtrsim q^3$ and $|P_w| \gtrsim K_0^{-1}$. The area formula with uniformly bounded regular fiber cardinality gives $|\Sigma| \le K_0 a_{r_0} J_{\mathrm{phys}} q^{-3}$. Comparing this geometric ceiling with the true-chart mass floor $m(r_0,u_0) a_{r_0} J_{\mathrm{phys}} / K_0$ cancels $a_{r_0} J_{\mathrm{phys}}$ and forces $q \lesssim N_0^{-\sigma/6}$, proving $H(E) \ge \sigma/6 > 0$.
+\end{enumerate}
+
+\subsection{Algebraic-sheet matching and critical paths (Sections~3--4)}\label{subsec:k4-comparison-crit}
+
+Two structural mechanisms drive the entire contradiction {\tagpaper}.
+
+\paragraph{Two-color algebraic-sheet matching (Section~3).}
+Because $d < 1$, the density cap limits the number of retained local branches (algebraic sheets solving the chart's quadratic relation) at accuracy $\delta$ to $R^{d+o(1)} \ll R$. Lemma~3.1 proves a uniform Bernstein--Remez norm comparison for holomorphic algebraic sheets of bounded degree \kfoursrc{Lemma~3.1, p.~26}{1362-1380} (compare \cite{RoytwarfYomdin1997}). Building on it, the \emph{two-color matching lemma} \kfoursrc{Lemma~3.3, p.~29}{1518-1545} and its local scalar-graph form \kfoursrc{Corollary~3.4, p.~35}{1870-1892} show that two lists of size $\le R^{d+\varepsilon}$ cannot frequently agree in value at accuracy $\Delta = M/R$ while keeping their rescaled derivatives separated: alternating fresh unnormalized conditional samples of sheets and times turns a persistent derivative discrepancy into a polynomial endpoint map whose image volume exceeds the $R^{d+\varepsilon}$ list budget. Matching forces local fits on adjacent blocks to agree on entire neighborhoods, enabling analytic continuation and \emph{terminal time extension}: trading a fixed multiple $Ce$ of terminal depth lowers the horizon by $e$ \kfoursrc{Lemma~3.5, p.~36}{1908-1928}.
+
+\paragraph{Critical paths and tangent preparation (Section~4).}
+Assuming bad problems ($H(E) > 0$) exist, the manuscript optimizes three quantities in stages \kfoursrc{Proposition~4.3, pp.~48--49}{2558-2585}:
+\[
+  d_* = \inf\{d < 1 : \exists E \in C(d),\ H(E) > 0\},
+  \qquad
+  k = \lim_{d \downarrow d_*} \sup_{E \in C(d)} \frac{H(E)}{L},
+  \qquad
+  \ell = \inf \omega \in [0, \infty],
+\]
+where $\omega$ is the maximal attainable narrowness exponent $\log_{N_0}(q^2/J_c)$ along terminal systems with horizon tending to $k$ on a maximizing sequence. Terminal time extension forces $0 < k \le 1$. On a maximizing sequence, relative density profiles linearize ($f_i(r) - f_i(0) \to d_* r$), cumulative horizons grow linearly as $kr$, and (when $\ell < \infty$) cumulative narrowness grows linearly as $\ell r$ (narrowness exponents add under chart composition even when spatial axes rotate). Passing to an interior parent window produces a \emph{prepared tangent problem} at a slower resolution $N = N_0^{\epsilon_n}$ \kfoursrc{Proposition~4.7, pp.~53--54}{2831-2860}, coupled to a finite-sample exclusion in the \emph{original} resolution $N_0$. Whenever every substantial residual supplies a local time-improvement or strip-improvement candidate, greedy coverage plus posterior two-color matching upgrades these candidates into an actual known atlas in original $N_0$-units, contradicting extremality \kfoursrc{Proposition~4.11, p.~61}{3271-3288}.
+
+\subsection{The three narrowness regimes (Sections~5--10)}\label{subsec:k4-regimes}
+
+The manuscript also introduces a simplified ``version~1'' scalar model ($j=1$ spatial coordinate, special tests $w - F(t,y)$ with $F$ quadratic) alongside the full 4D ``version~2'' model ($j=2$). The proof exhausts all values of $\ell$ as follows {\tagpaper}:
+
+\paragraph{Case 1: Isotropic parents ($\ell = 0$) and the scalar model (Sections~5--6).}
+When $\ell = 0$, both spatial axes of a true packet $Q_s$ (thickness $a = N^{-s}$, duration $h \sim a^k$) have width $\sim h$, so trajectories retain broad velocities. Section~5 establishes conditional scalar concentration: using the restricted-triple planar dot-product theorem of Wang and Zahl \cite{WangZahl2026Sticky} \kfoursrc{Theorem~5.5, p.~76}{4049-4068}, a measurable time-only row $F(t)$ whose residual $S_l(t) = x_l(t) - F(t)y_l(t)$ stays concentrated admits first-order Taylor fits \kfoursrc{Proposition~5.4, p.~76}{4020-4035} and inductively degree-$M$ polynomial fits \kfoursrc{Proposition~5.6, p.~82}{4363-4380}. Section~6 applies this to the tangent data \kfoursrc{Theorem~6.1, p.~86}{4589-4610}:
+\begin{enumerate}
+  \item The physical support exponent $m + d < m + 1$ forces lifted velocities $(\mathbf{v}, X')$ onto a low-list \emph{velocity graph} $X'(t) \approx G(W_b) \cdot \mathbf{v}$ \kfoursrc{Proposition~6.2, p.~90}{4815-4830}.
+  \item Polynomial fitting along reference trajectories, followed by Cartesian interpolation controlled by Carbery--Valdimarsson's endpoint determinant multilinear Kakeya theorem \cite{CarberyValdimarsson2013}, builds a polynomial vector field $T(t,y)$.
+  \item Switching between intersecting lines forces $T$ to be approximately conservative ($\|\operatorname{skew} DT\| \le K h^{p_*-1+c_0}$) \kfoursrc{Proposition~6.5, p.~99}{5317-5326}, integrating to a scalar potential approximating $X$ on a heavy intercept group.
+  \item \emph{Degree restoration}: in $j=2$, the potential can initially have degree $>2$ if broad velocities concentrate near a real conic in $\RP^2$ (detected by a seven-direction tensor test \kfoursrc{Lemma~6.6, p.~102}{5474-5495}). The proof isolates the surviving cubic and quartic terms and absorbs them into a \emph{quadratic} chart test in $(t,y,w)$ by exploiting the existing hidden coordinate $w$ \kfoursrc{Proposition~6.8, p.~104}{5589-5600}.
+\end{enumerate}
+The same proof with $j=1$ faces no conic obstruction and proves that every version~1 cap-class problem has $H(E) = 0$ \kfoursrc{Corollary~6.9, p.~108}{5795-5805}. This scalar theorem becomes the projection engine for the remaining two regimes.
+
+\paragraph{Case 2: Finite positive narrowness ($0 < \ell < \infty$, Sections~7--9).}
+True boxes are now anisotropic strips. Projecting onto the wide spatial coordinate yields a version~1 scalar problem at finite mesh, to which the scalar projection theorem applies \kfoursrc{Theorem~8.2, p.~118}{6314-6340}. A dichotomy emerges:
+\begin{itemize}
+  \item If the projected moving intervals are wide relative to the narrow axis, comparing three nearby scales via two-color matching immediately gives a time-improvement candidate \kfoursrc{Proposition~8.4, pp.~124--125}{6655-6680}.
+  \item Otherwise, Section~7 proves a \emph{retained-edge planar rigidity} theorem \kfoursrc{Proposition~7.6, p.~115}{6144-6160} combining the multiplicative-convolution Fourier decay theorem of Orponen, de Saxc\'e, and Shmerkin \cite{OrponenDeSaxceShmerkin2024} with a graph Balog--Szemer\'edi--Gowers step \cite{TaoVu2006} that preserves a substantial subset of \emph{original} incidence edges. Fitting these rigid strips back to trajectories forces $k = \ell$ and reduces the normalized trajectories to a contact/Heisenberg \emph{horizontal model} \kfoursrc{Proposition~8.5, p.~129}{6916-6930}:
+  \[
+    |Y' - J z \cdot V_1| \le N^{-e_0}, \qquad z = (t, Z),\quad V_1 = (1, v),\quad Jz = (-Z, t),
+  \]
+  i.e., $Y' \approx -Z + tv$, whose natural boxes have Carnot scaling $(H, H^2)$ (horizontal width $H$, transverse width $H^2$). Noncommutativity of horizontal lines forces the hidden scalar sheets to be nearly affine \kfoursrc{Lemma~8.6, p.~131}{7023-7035}.
+\end{itemize}
+Section~9 resolves all time rates $k$ in the horizontal model: at the critical rate $2k = 1$, a path of three refreshed line segments sweeps enough 3D base volume to improve the affine predictor directly \kfoursrc{Proposition~9.2, p.~138}{7386-7400}; when $2k < 1$, an iterative parameter bootstrap sharpens full-time parameter resolution down to $u = 2k$ \kfoursrc{Proposition~9.5, p.~143}{7686-7700}; and for all $2k \ne 1$, the trajectories return to the wide-interval hypothesis of Proposition~8.4 \kfoursrc{Proposition~9.6, p.~149}{7982-7995}.
+
+\paragraph{Case 3: Unbounded narrowness ($\ell = \infty$, Section~10).}
+When $\ell = \infty$, arbitrarily large narrowness increments occur along nested chart layers. Two nested layers confine trajectories to full-time thin strips over the entire unit interval \kfoursrc{Proposition~10.2, p.~156}{8350-8368}. Although normalizing inside such narrow strips shifts absolute density exponents violently, the relative density ratios cancel \kfoursrc{Lemma~10.3, p.~157}{8438-8455}, allowing a final application of the scalar mesh projection theorem (Theorem~8.2) followed by greedy coverage and posterior matching to produce charts whose time cost tends to zero, excluding $\ell = \infty$ \kfoursrc{Proposition~10.1, p.~154}{8263-8270}.
+
+\subsection{Dependencies and geometric consequences}\label{subsec:k4-deps}
+
+Two features distinguish the dependency profile of the September~24 manuscript {\tagpaper}:
+\begin{itemize}
+  \item \emph{Unrefereed internal dependency}: Lemma~2.15 (weighted full-time plank bound), used twice in Section~2 to prove both $H(E) \le L$ and $g(0,0) \le 0$ in Theorem~2.17, is imported without proof from OpenAI's September~23 preprint \emph{The Kakeya maximal conjecture in three dimensions} \cite{openai-kakeya3} \kfoursrc{Lemma~2.15, pp.~17--18}{896-932} (which itself derives the weighted plank bound from Guth--Wang--Zahl \cite{GuthWangZahl2026}). Thus the September~24 manuscript is not self-contained relative to the published literature alone.
+  \item \emph{External inputs and corollaries}: its remaining analytic inputs are published or arXiv theorems (Wang--Zahl \cite{WangZahl2026Sticky}, Carbery--Valdimarsson \cite{CarberyValdimarsson2013}, Orponen--de Saxc\'e--Shmerkin \cite{OrponenDeSaxceShmerkin2024}, Tao--Vu \cite{TaoVu2006}, Basu--Pollack--Roy \cite{BasuPollackRoy2006}, Roytwarf--Yomdin \cite{RoytwarfYomdin1997}). Section~11 derives packing/Minkowski dimension $4$, the projection bound $\dimH(E) \ge 4$ in $\RR^d$ ($d \ge 4$), general direction-set and segment-extension corollaries via Keleti--M\'ath\'e \cite{KeletiMathe2023} \kfoursrc{Corollary~11.1, p.~169}{9093-9105}, 4D constant-curvature Nikodym and translation-invariant curved Kakeya corollaries via Gao--Liu--Xi \cite{GaoLiuXi2026} \kfoursrc{Corollary~11.2, p.~170}{9134-9145}, \kfoursrc{Corollary~11.3, p.~171}{9191-9205}, and a 3D rank-one quadratic curved Kakeya corollary via Nadjimzadah's lifting theorem \cite{Nadjimzadah2026} \kfoursrc{Corollary~11.4, p.~172}{9254-9268}.
+\end{itemize}
+No Lean formalization of this September~24 manuscript is present in \texttt{openai/math} \cite{openai-math-repo} {\taglean}.

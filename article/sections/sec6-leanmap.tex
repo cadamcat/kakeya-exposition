@@ -1,0 +1,57 @@
+\section{Mapping the October Manuscript to Lean~4 Declarations}\label{sec:leanmap}
+
+The Lean~4 formalization in \texttt{openai/math} at commit \texttt{25d68c07} (\path{leanprover/lean4:v4.34.1}) formalizes the October~25 local smoothing manuscript and its six Comparator targets \cite{openai-math-repo} {\taglean}. Tracing the transitive \texttt{import} closure of \path{OAI.Analysis.Fourier.LocalSmoothing.Comparator} yields $2{,}261$ reachable \texttt{OAI.*} modules: $1{,}433$ under \path{OAI.Analysis.PDE}, $571$ under \path{OAI.Analysis.Fourier}, $126$ under \path{OAI.Analysis.Calculus}, $79$ under \path{OAI.Analysis.Normed}, $27$ under \path{OAI.LinearAlgebra.Moore}, and $25$ under \path{OAI.MeasureTheory.Kakeya}. By contrast, the September~24 four-dimensional geometric manuscript has no formalization in \texttt{openai/math}. All assertions in this section describe what is read directly from the Lean source files; we did not compile or type-check them.
+
+\subsection{Step-by-step correspondence table}\label{subsec:lean-table}
+
+Table~\ref{tab:lean-map} maps every major stage of the October~25 proof---from the lifted wave current and Moore cofactor through the periodic Dirichlet theorem, moving-fiber energy, thin-cylinder concentration, Euclidean transfer, and harmonic-analysis cascade down to \texttt{kakeya}---to declarations in \texttt{openai/math} {\taglean}. Every declaration listed in Table~\ref{tab:lean-map} and in Section~\ref{sec:statements} is recorded in \texttt{NOTES.md} and verified for exact existence at its cited file path by \path{tools/check_lean_refs.py}.
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\toprule
+\textbf{October~25 manuscript step} & \textbf{Lean file (under \texttt{lean/})} & \textbf{Declaration ({\lblLean})} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{October~25 manuscript step} & \textbf{Lean file (under \texttt{lean/})} & \textbf{Declaration ({\lblLean})} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sec.~2: wave current divergence (\lssrc{Lemma~2.1, p.~7}{336-352}, \lssrc{Proposition~2.2, p.~9}{486-496}) & \path{OAI/Analysis/Calculus/Current/WaveDivergence.lean}, \path{RegularizedDivergence.lean} & \path{wavePaired_divergence_first}, \path{regularizedCurrent_divergence_zero} \\[2pt]
+Sec.~3: Moore cofactor positivity, Schur energy inequality, cofactor divergence (\lssrc{Lemma~3.2, p.~12}{614-636}, \lssrc{Lemma~3.3, p.~13}{677-686}) & \path{OAI/LinearAlgebra/Moore/Cofactor.lean}, \path{Schur.lean}; \path{OAI/Analysis/Calculus/Quaternion/CofactorDivergence.lean} & \path{mooreCofactor_posSemidef}, \path{schur_determinant_energy_inequality}, \path{mooreCofactor_quaternionHessian_divergence} \\[2pt]
+App.~A: periodic quaternionic Dirichlet problem (\lssrc{Theorem~A.1, p.~38}{2190-2206}) & \path{OAI/Analysis/PDE/Dirichlet/SmoothMooreExistence.lean}; \path{OAI/Analysis/Fourier/WavePackets/Dirichlet/Existence.lean} & \path{exists_smooth_moore_dirichlet_solution}, \path{fourSlotDirichletExistence}, \path{threeSlotDirichletExistence} \\[2pt]
+Sec.~4: energy comparison and moving-fiber balance (\lssrc{Proposition~4.2, p.~16}{874-888}, \lssrc{Lemma~4.3, p.~17}{953-964}) & \path{OAI/Analysis/PDE/Energy/Comparison.lean}; \path{OAI/Analysis/PDE/Green/WeakPropagation.lean} & \path{determinant_energy_comparison}, \path{combined_fiber_energy_weak_bound} \\[2pt]
+Sec.~5: ball barrier and fiber comparison (\lssrc{Proposition~5.1, p.~18}{986-1004}) & \path{OAI/Analysis/PDE/Concentration/BallBarrier.lean} & \path{ball_barrier_comparison} \\[2pt]
+Sec.~6: thin-cylinder concentration (\lssrc{Lemma~6.1, pp.~21--22}{1176-1196}) & \path{OAI/Analysis/PDE/Concentration/Cylinder/Estimate.lean}, \path{ActualCylinder.lean} & \path{exists_source_cylinder_concentration_constant}, \path{exists_actualEnergy_cylinder_constant} \\[2pt]
+Secs.~6--7: periodic critical bound and Euclidean transfer (\lssrc{Proposition~6.3, p.~23}{1291-1300}, \lssrc{Theorem~1.2, p.~4}{168-173}) & \path{OAI/Analysis/Fourier/WavePackets/PositivePacketSolvability.lean}, \path{NormalizedCritical.lean}, \path{AllScales.lean} & \path{positive_packet_solvability}, \path{normalized_periodic_critical_of_packet_solvability}, \path{logarithmicRefinement_of_packet_solvability} \\[2pt]
+Secs.~1 \& 7: local smoothing and log Sobolev (\lssrc{Theorem~1.1, p.~1}{29-34}, \lssrc{Corollary~7.1, p.~25}{1390-1402}) & \path{OAI/Analysis/Fourier/LocalSmoothing/Main.lean}, \path{Definitions.lean} & \path{logarithmic_refinement}, \path{euclidean_local_smoothing}, \path{logarithmic_sobolev} \\[2pt]
+Sec.~9.1: global spherical restriction (\lssrc{Corollary~9.3, pp.~28--29}{1599-1612}) & \path{OAI/Analysis/Fourier/Restriction/LocalSmoothing.lean}, \path{Main.lean} & \path{localSmoothing_sphericalRestrictionConjecture}, \path{spherical_restriction} \\[2pt]
+Secs.~9.2--9.3: tube overlap, Kakeya maximal, Hausdorff dimension (\lssrc{Lemma~9.4, p.~29}{1653-1662}, \lssrc{Corollary~9.1, p.~27}{1524-1532}) & \path{OAI/MeasureTheory/Kakeya/Overlap.lean}, \path{RestrictionMaximal.lean}, \path{Hausdorff.lean}, \path{Main.lean} & \path{restriction_implies_weighted_tube_overlap}, \path{restriction_implies_kakeyaMaximal}, \path{maximal_implies_hausdorffMeasure_ne_zero}, \path{kakeyaMaximal_implies_kakeya}, \path{kakeya_maximal}, \path{kakeya} \\[2pt]
+Sec.~9.3: explicit logarithmic tube-union volume (\lssrc{Equation~(9.6), p.~30}{1710-1720}) & \path{OAI/MeasureTheory/Kakeya/Log/Restriction.lean}, \path{Logarithmic.lean} & \path{logarithmic_local_restriction}, \path{tube_union_logarithmic}, \path{tube_union_logarithmic_three_dimensional} \\[2pt]
+Secs.~9.4, 10, 11: Nikodym, Minkowski, Bochner--Riesz, Stein square (\lssrc{Theorem~10.1, p.~32}{1814-1825}, \lssrc{Theorem~11.1, p.~34}{1912-1922}) & \path{OAI/Analysis/Fourier/LocalSmoothing/Implications.lean}, \path{FurtherResults.lean}; \path{BochnerRiesz/Main.lean}; \path{SquareFunction/Square/Literal.lean} & \path{localSmoothing_all_consequences}, \path{nikodym_maximal}, \path{kakeya_minkowski}, \path{bochner_riesz}, \path{bochner_riesz_schwartz}, \path{stein_square_literal} \\
+\caption{Map from steps of OpenAI's October~25 local smoothing manuscript to Lean~4 declarations in \texttt{openai/math} (commit \texttt{25d68c07}).}
+\label{tab:lean-map}
+\end{longtable}
+}
+
+\subsection{How the Lean proof diverges from the manuscript}\label{subsec:lean-divergences}
+
+Reading the Lean source alongside the October~25 manuscript reveals four concrete structural differences {\taglean}:
+
+\begin{enumerate}
+  \item \emph{Larger logarithmic exponent in the critical annular bound ($2n+5$ vs.\ $2/\pc$)}: Theorem~1.2 of the manuscript states the annular factor $[\log(2+N)]^{2/\pc}$ \lssrc{Theorem~1.2, p.~4}{168-173}. In Lean, \texttt{LogarithmicRefinement} instead states the polynomial-in-logarithm factor $(1 + \log(1/h))^{2n+5}$:
+  \leanexcerpt{Extracted from \texttt{lean/OAI/Analysis/Fourier/LocalSmoothing/Definitions.lean}, lines 68--79 ({\lblLean})}{generated/lean_log_refinement.txt}
+  Inspecting \path{ActualCylinder.lean}, \path{Cylinder/Estimate.lean}, and \path{NormalizedCritical.lean} reveals why {\taginterp}:
+  \begin{itemize}
+    \item In \path{exists_actualEnergy_cylinder_constant}, rather than solving a radial ODE with potential $V(s)$, the Lean proof adds a quadratic correction $(\delta/4)(16 - |\tau|^2)$ to pass to a pure superharmonic function ($\Delta G \le 0$) and proves a \emph{cubic} logarithmic loss $(1 + |\log(2a)|)^3$ instead of the manuscript's quadratic loss $[\log(3/(2a))]^2$.
+    \item In \path{normalized_periodic_critical_of_packet_solvability}, rather than summing a fixed $h$-independent partition of the sphere, the Lean proof partitions the annulus into sectors of logarithmically shrinking width $\gamma \asymp (1 + \log h^{-1})^{-1/2}$ (giving $O((1+\log h^{-1})^{(n-1)/2})$ sectors), performs a dyadic amplitude preprojection ($O(1 + \log h^{-1})$ levels), and applies a mixed $L^\infty$--$L^2$ sector bound with logarithmic exponent $3(n+3)/2$ (writing $n$ for spatial dimension). Multiplying these logarithmic factors in \path{assembled_log_factor} produces $(1 + \log h^{-1})^{2n+5}$.
+  \end{itemize}
+  \item \emph{Downstream logarithmic exponents}: the larger annular exponent propagates into \path{LogarithmicSobolev} ($B > 2n + 6$ instead of Corollary~7.1's $B > B_*(p)$) and into \path{tube_union_logarithmic} in \path{OAI/MeasureTheory/Kakeya/Logarithmic.lean}, which states a lower bound $c\,(m \delta^{n-1}) / (1 + \log(1/\delta))^{2n(2n+5)}$ for $m$ unit $\delta$-tubes with $\delta$-separated directions (giving exponent $2\cdot 3\cdot 11 = 66$ in $\RR^3$ in \path{tube_union_logarithmic_three_dimensional}, compared with exponent $2(n-1) = 4$ in $\RR^3$ from Equation~(9.6) of the manuscript \lssrc{Equation~(9.6), p.~30}{1710-1720}).
+  \item \emph{No weakening of the six Comparator targets}: because $(1 + \log(1/h))^{2n+5} = O_\varepsilon(h^{-\varepsilon})$ for every $\varepsilon > 0$, this looser logarithmic power does \emph{not} weaken any of the six Comparator theorems in \path{ComparatorChallenges/LocalSmoothing.lean}, all of which are stated with arbitrary positive $\varepsilon$-loss or strict exponent inequalities {\taginterp}.
+  \item \emph{Kakeya deduction path in Lean}: in \path{OAI/MeasureTheory/Kakeya/Main.lean}, \path{kakeya_maximal} and \path{kakeya} are routed through the \emph{global} spherical restriction conjecture (\path{euclidean_local_smoothing} $\to$ \path{localSmoothing_sphericalRestrictionConjecture} $\to$ \path{restriction_implies_kakeyaMaximal} $\to$ \path{kakeyaMaximal_implies_kakeya}), whereas the explicit logarithmic tube-volume file \path{Logarithmic.lean} routes through the \emph{local} restriction lemma \path{logarithmic_local_restriction}:
+  \leanexcerpt{Extracted from \texttt{lean/OAI/MeasureTheory/Kakeya/Main.lean}, lines 10--20 ({\lblLean})}{generated/lean_kakeya_main.txt}
+\end{enumerate}
+
+Finally, several consequences proved in the October~25 manuscript---including \path{kakeya_minkowski}, \path{nikodym_maximal}, \path{nikodym_dimension}, maximal Bochner--Riesz (\path{localSmoothing_maximalBochnerRiesz}), and the quadratic curved-Kakeya dimension formula---appear in \path{OAI/Analysis/Fourier/LocalSmoothing/FurtherResults.lean} and \path{Implications.lean} rather than in \path{ComparatorChallenges/LocalSmoothing.json} {\taglean}; meanwhile, paraboloid extension and Schr\"odinger local smoothing (Section~12 of the manuscript) are not listed among the six Comparator targets.

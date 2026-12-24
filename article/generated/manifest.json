@@ -1,0 +1,44 @@
+[
+  {
+    "output": "article/generated/lean_kakeya_defs.txt",
+    "source": "lean/ComparatorChallenges/LocalSmoothing.lean",
+    "lines": "54-66",
+    "description": "unitSegment, tube, kakeyaMaximal, IsKakeyaSet"
+  },
+  {
+    "output": "article/generated/lean_kakeya_targets.txt",
+    "source": "lean/ComparatorChallenges/LocalSmoothing.lean",
+    "lines": "119-131",
+    "description": "kakeya_maximal and kakeya challenge statements"
+  },
+  {
+    "output": "article/generated/lean_local_smoothing_target.txt",
+    "source": "lean/ComparatorChallenges/LocalSmoothing.lean",
+    "lines": "83-96",
+    "description": "euclidean_local_smoothing challenge statement"
+  },
+  {
+    "output": "article/generated/lean_comparator_proofs.txt",
+    "source": "lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean",
+    "lines": "129-132",
+    "description": "Comparator solution proof for kakeya"
+  },
+  {
+    "output": "article/generated/lean_kakeya_main.txt",
+    "source": "lean/OAI/MeasureTheory/Kakeya/Main.lean",
+    "lines": "10-20",
+    "description": "OAI.MeasureTheory.Kakeya.kakeya_maximal and kakeya"
+  },
+  {
+    "output": "article/generated/lean_log_refinement.txt",
+    "source": "lean/OAI/Analysis/Fourier/LocalSmoothing/Definitions.lean",
+    "lines": "68-79",
+    "description": "LogarithmicRefinement with (1 + log(1/h))^(2n+5)"
+  },
+  {
+    "output": "article/generated/lean_comparator_json.txt",
+    "source": "lean/ComparatorChallenges/LocalSmoothing.json",
+    "lines": "1-17",
+    "description": "ComparatorChallenges/LocalSmoothing.json configuration"
+  }
+]

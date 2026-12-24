@@ -1,0 +1,12 @@
+/-- Theorem `thm:main`, with compactly supported smooth cutoffs away from zero. -/
+def LogarithmicRefinement : Prop :=
+  ∀ n : ℕ, 2 ≤ n → ∀ φ : Space n → ℂ,
+    ContDiff ℝ ∞ φ → HasCompactSupport φ → 0 ∉ tsupport φ →
+    ∃ C : ℝ, 0 < C ∧ ∀ h : ℝ, 0 < h → h ≤ 1 →
+      ∀ f : SchwartzMap (Space n) ℂ,
+      MemLp (fun z : Space n × ℝ ↦ frequencyHalfWave φ h z.2 f z.1)
+        (ENNReal.ofReal (criticalExponent n)) (observationMeasure n) ∧
+      eLpNorm (fun z : Space n × ℝ ↦ frequencyHalfWave φ h z.2 f z.1)
+        (ENNReal.ofReal (criticalExponent n)) (observationMeasure n) ≤
+      ENNReal.ofReal (C * (1 + Real.log (1 / h)) ^ (2 * n + 5)) *
+        eLpNorm f (ENNReal.ofReal (criticalExponent n)) volume

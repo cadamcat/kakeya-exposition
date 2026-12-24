@@ -1,0 +1,4 @@
+/-- Every Kakeya set has full Hausdorff dimension; no measurability is assumed. -/
+theorem kakeya :
+    ∀ n : ℕ, 2 ≤ n → ∀ F : Set (Space n), IsKakeyaSet F → dimH F = n := by
+  exact OAI.MeasureTheory.Kakeya.kakeya

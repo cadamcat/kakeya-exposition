@@ -1,0 +1,46 @@
+\section{Verification Status, Caveats, and Open Questions}\label{sec:status}
+
+\subsection{Current verification and refereeing status}\label{subsec:verif-status}
+
+Table~\ref{tab:status-ledger} records what each primary source states about the verification status of the claimed proofs as of December~2026.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Source / Artifact} & \textbf{Recorded status} & \textbf{Details and caveats} \\
+\midrule
+MathDB \#315983 \cite{mathdb-315983} & \emph{CLAIMED SOLVED - unverified} & Record checked \texttt{2026-12-23}: label ``Open $\cdot$ solution reported.'' Explicitly states: ``The claimed analytic proof and accompanying formalization have not been independently checked'' and notes no peer-reviewed confirmation. \\[3pt]
+Sept~24 manuscript ($n=4$, 175~pp.) \cite{openai-kakeya4} & Unrefereed preprint; no Lean code & Not peer-reviewed; depends on OpenAI's unrefereed Sept~23 3D Kakeya maximal preprint \cite{openai-kakeya3} for Lemma~2.15; not formalized in \texttt{openai/math} {\tagpaper}. \\[3pt]
+Oct~25 manuscript ($n\ge 2$, 59~pp.) \cite{openai-localsmoothing} & Unrefereed preprint & Not peer-reviewed {\tagpaper}; core local-smoothing proof and Euclidean Kakeya/restriction/Bochner--Riesz/Stein consequences rely on published literature, while the quadratic curved-Kakeya application invokes Nadjimzadah's 2026 preprint \cite{Nadjimzadah2026} (and paraboloid extension cites Kim's 2017 preprint \cite{Kim2017}) {\taginterp}. \\[3pt]
+\texttt{openai/math} Lean~4 (\texttt{25d68c07}) \cite{openai-math-repo} & \texttt{review: status: unchecked} & \texttt{lean/formalization.yaml} marks automation method as \texttt{agent} and review status as \texttt{unchecked}. \texttt{LocalSmoothing.json} lists 6 targets and 3 standard axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}) {\taglean}. \\[3pt]
+This exposition (v1.0) & Exposition only & We read the manuscripts and Lean sources and mechanically verified all line-range citations and Lean declaration names; we did \emph{not} build \texttt{openai/math}, run \texttt{comparator}, or independently verify either proof. \\
+\bottomrule
+\end{tabularx}
+\caption{Verification ledger for MathDB Problem~\#315983 and OpenAI's 2026 preprints and Lean repository.}
+\label{tab:status-ledger}
+\end{table}
+
+\subsection{Caveats and points for independent checking}\label{subsec:caveats}
+
+An independent referee or formal verification audit faces distinct tasks for each artifact {\taginterp}:
+
+\begin{enumerate}
+  \item \emph{Machine verification of the Lean~4 build}: running \texttt{lake env comparator} on \path{ComparatorChallenges/LocalSmoothing.json} against commit \texttt{25d68c07} (including kernel replay and axiom inspection on all $2{,}261$ reachable \texttt{OAI.*} modules) would establish whether Lean's kernel accepts the six Comparator targets from \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice} alone. Until such a build is run and audited, the Lean statements are recorded only as {\lblLean}, not as verified theorems.
+  \item \emph{Semantic audit of Comparator definitions}: even after a successful Comparator run, a mathematician must check that the Mathlib-only definitions in \path{ComparatorChallenges/LocalSmoothing.lean} faithfully capture the mathematical theorems. For \texttt{kakeya}, Section~\ref{subsec:correspondence} checked that \texttt{unitSegment}, \texttt{IsKakeyaSet}, and Mathlib's \texttt{dimH} match (and strictly strengthen) MathDB~\#315983. For the other five targets, one would similarly audit \path{angularFourier}, \path{halfWaveIntegral}, \path{besselPotential}, \path{sphereMeasure}, \path{bochnerRiesz}, and \path{literalSteinSquareFunction}.
+  \item \emph{Refereeing the October~25 analytic manuscript}: because the Lean formalization takes a slightly different route at the logarithmic-exponent level (shrinking angular sectors and cubic cylinder loss giving exponent $2n+5$, vs.\ fixed angular caps and quadratic cylinder loss giving $2/\pc$), verifying the Lean proof does \emph{not} automatically certify the sharper logarithmic bounds in the October~25 manuscript (Theorem~1.2, Corollary~7.1, Corollary~9.1, and Appendix~B). Independent peer review of Sections~2--7 and Appendix~A---particularly the moving-fiber boundary regularity and smooth parameter dependence in Theorem~A.1 \lssrc{Theorem~A.1, p.~38}{2190-2206} and the wall-flux vanishing in Proposition~4.2 \lssrc{Proposition~4.2, p.~16}{874-888}---remains essential for those stronger quantitative claims.
+  \item \emph{Refereeing the September~24 four-dimensional manuscript}: because this 175-page geometric proof is not formalized in Lean and relies on OpenAI's unrefereed September~23 preprint \cite{openai-kakeya3} via Lemma~2.15 \kfoursrc{Lemma~2.15, pp.~17--18}{896-932}, verifying it requires auditing both the September~23 weighted plank reduction and the intricate subpower-bookkeeping across original resolution $N_0$ and tangent resolution $N$ in Sections~2--10.
+  \item \emph{Terminology mismatch in MathDB's background display}: as noted in Section~\ref{subsec:mathdb-stmt}, MathDB~\#315983's background text displays the Nikodym maximal operator $N_\delta$ while naming it the Kakeya maximal function \cite{mathdb-315983}. Any reader comparing MathDB's prose directly against Lean's \texttt{kakeyaMaximal} (which implements the directional operator $K_\delta : L^n(\RR^n) \to L^n(S^{n-1})$) must keep this distinction in mind.
+\end{enumerate}
+
+\subsection{Open mathematical questions even assuming the claimed proofs}\label{subsec:open-questions}
+
+Even if both preprints and the Lean formalization pass full independent verification, substantial questions in harmonic analysis and geometric measure theory remain open {\taginterp}:
+
+\begin{itemize}
+  \item \emph{Sharp logarithmic exponents at critical scales}: in the October~25 manuscript, the critical annular estimate gives $[\log(2+N)]^{2/\pc}$ \lssrc{Theorem~1.2, p.~4}{168-173} while the radial focusing obstruction forces at least $[\log N]^{1/\pc}$ \lssrc{Proposition~8.1, p.~26}{1447-1458}; correspondingly, the Kakeya maximal bound yields $[\log(2/\delta)]^{4/\pc} = [\log(2/\delta)]^{2(1-1/n)}$ against the radial test lower bound $[\log(1/\delta)]^{1-1/n}$, and tube-neighborhood volume gives $[\log(1/\delta)]^{-2(n-1)}$ against the Fern\'andez-Delgado--de la Salle upper construction $[\log(1/\delta)]^{-(n-1)}$ \cite{FernandezDelgadoDeLaSalle2026} \lssrc{Section~9.3, pp.~30--31}{1690-1755}. Closing the factor-of-two gap in the logarithmic exponent for unrestricted data requires going beyond scalar cylinder supersolutions (Remark~6.2 \lssrc{Remark~6.2, p.~23}{1279-1290}).
+  \item \emph{Sharp endpoints without $\varepsilon$-loss}: the October~25 manuscript establishes Bochner--Riesz, spherical, paraboloid, and cone restriction, and Stein's square function strictly in the \emph{interior} of their conjectured ranges; endpoint boundedness on the boundary lines (e.g., critical-index weak-type Bochner--Riesz, endpoint restriction on $b = \frac{n+1}{n-1}a'$, and lossless local smoothing at $p > \pc$ below the Heo--Nazarov--Seeger range \cite{HeoNazarovSeeger2011}) remains open.
+  \item \emph{Variable-coefficient and Riemannian analogues}: the quaternionic lifted-current construction uses constant-coefficient symmetric hyperbolic systems (and their curved characteristic pencils in Appendix~E \lssrc{Appendix~E, pp.~49--50}{2847-2860}). Extending this PDE mechanism to variable-coefficient wave equations on general Riemannian manifolds---where Minicozzi--Sogge examples force strictly larger critical exponents than $\pc = 2n/(n-1)$---or to general curved Kakeya families without constant curvature remains a major open frontier.
+\end{itemize}

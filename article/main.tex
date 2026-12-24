@@ -1,0 +1,152 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.76in,top=0.70in,bottom=0.72in]{geometry}
+\usepackage{fontspec}
+\usepackage{newunicodechar}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{titlesec}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1.5pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\paragraph}{0pt}{4pt plus 1pt}{0.7em}
+\setcounter{tocdepth}{1}
+\urlstyle{tt}
+
+% Fonts for XeLaTeX: fontspec defaults to Latin Modern Roman/Sans; Menlo + STIX Two Math cover all Lean Unicode
+\setmonofont{Menlo}[Scale=0.78]
+\newfontfamily\leanmathsym{STIX Two Math}[Scale=0.84]
+\newunicodechar{‖}{{\leanmathsym ‖}}
+\newunicodechar{⨆}{{\leanmathsym ⨆}}
+\newunicodechar{⋃}{{\leanmathsym ⋃}}
+
+% Color palette
+\definecolor{inkblue}{HTML}{144A68}
+\definecolor{classicalbg}{HTML}{EBF3F8}
+\definecolor{classicalfg}{HTML}{12425D}
+\definecolor{paperbg}{HTML}{FDF2E4}
+\definecolor{paperfg}{HTML}{8A4608}
+\definecolor{leanbg}{HTML}{EAF5EC}
+\definecolor{leanfg}{HTML}{1B5E2E}
+\definecolor{interpbg}{HTML}{F2EEF8}
+\definecolor{interpfg}{HTML}{4B2C7A}
+\definecolor{codebg}{HTML}{F7F8FA}
+\definecolor{codeborder}{HTML}{CBD5E1}
+
+% Claim status badges (every substantive claim carries one of these four labels)
+\newcommand{\tagclassical}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=classicalbg,colframe=classicalfg!35,arc=2pt]{\textcolor{classicalfg}{\textsf{\textbf{Classical}}}}}}
+\newcommand{\tagpaper}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=paperbg,colframe=paperfg!35,arc=2pt]{\textcolor{paperfg}{\textsf{\textbf{Paper claim}}}}}}
+\newcommand{\taglean}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=leanbg,colframe=leanfg!35,arc=2pt]{\textcolor{leanfg}{\textsf{\textbf{Stated in the Lean source}}}}}}
+\newcommand{\taginterp}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=interpbg,colframe=interpfg!35,arc=2pt]{\textcolor{interpfg}{\textsf{\textbf{Interpretation}}}}}}
+
+% Inline shorthand for tables
+\newcommand{\lblClassical}{\textcolor{classicalfg}{\textsf{\textbf{Classical}}}}
+\newcommand{\lblPaper}{\textcolor{paperfg}{\textsf{\textbf{Paper claim}}}}
+\newcommand{\lblLean}{\textcolor{leanfg}{\textsf{\textbf{Stated in the Lean source}}}}
+\newcommand{\lblInterp}{\textcolor{interpfg}{\textsf{\textbf{Interpretation}}}}
+
+% Manuscript source-line citation macros (second argument checked mechanically, not printed)
+\providecommand{\sourcepath}[1]{}
+\newcommand{\kfoursrc}[2]{\cite[#1]{openai-kakeya4}\sourcepath{Every-four-dimensional-Kakeya-set-has-full-Hausdorff-dimension-September-24-2026.txt:#2}}
+\newcommand{\lssrc}[2]{\cite[#1]{openai-localsmoothing}\sourcepath{Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026.txt:#2}}
+
+% Verbatim Lean snippet box
+\newcommand{\leanexcerpt}[2]{%
+  \begin{tcolorbox}[breakable,colback=codebg,colframe=codeborder,boxrule=0.5pt,
+    left=5pt,right=5pt,top=3pt,bottom=3pt,arc=2pt,
+    title={\footnotesize\textsf{#1}},coltitle=black,colbacktitle=codeborder!35,
+    toptitle=1.5pt,bottomtitle=1.5pt]
+    \VerbatimInput[fontsize=\scriptsize]{#2}
+  \end{tcolorbox}%
+}
+
+% Mathematical macros
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\pc}{p_{\mathrm{c}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\dimH}{\dim_{\mathrm{H}}}
+\DeclareMathOperator{\dimP}{\dim_{\mathrm{P}}}
+\DeclareMathOperator{\ldimM}{\underline{\dim}_{\mathrm{M}}}
+\DeclareMathOperator{\udimM}{\overline{\dim}_{\mathrm{M}}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Rea}{Re}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\setlist{topsep=2.5pt,itemsep=1.5pt,parsep=0pt}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\setlength{\bibsep}{0.3pt plus 0.2pt minus 0.2pt}
+
+\hypersetup{
+  pdftitle={The Kakeya set conjecture in dimensions n >= 4},
+  pdfauthor={Yao Xu}
+}
+
+\title{The Kakeya set conjecture in dimensions \texorpdfstring{$n \ge 4$}{n >= 4}\\[0.4em]
+  \large OpenAI's 2026 preprints and their Lean statements}
+\author{Yao Xu}
+\date{Version 1.0, 24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Two OpenAI preprints released in autumn 2026 claim resolutions of the Euclidean Kakeya set conjecture in dimensions $n \ge 4$: a 175-page geometric proof for $n=4$ \kfoursrc{Theorem~1.1, p.~3}{109-114} (September~24, 2026) and a 59-page PDE proof of Sogge's Euclidean local smoothing conjecture in all dimensions $n \ge 2$ \lssrc{Theorem~1.1, p.~1}{29-33} (October~25, 2026), which implies the Kakeya maximal and Hausdorff-dimension conjectures \lssrc{Corollary~9.1, p.~27}{1524-1531} as well as global spherical and truncated-cone restriction \lssrc{Corollary~9.3, pp.~28--29}{1599-1611}, Bochner--Riesz means \lssrc{Theorem~10.1, p.~32}{1814-1821}, Stein's square function \lssrc{Theorem~11.1, p.~34}{1912-1917}, and paraboloid extension and Schr\"odinger local smoothing \lssrc{Corollary~12.1, p.~37}{2090-2107}. The October manuscript is accompanied by a Lean~4 formalization in \texttt{openai/math} (commit \texttt{25d68c07}) \cite{openai-math-repo}; the September manuscript is not formalized there. Neither manuscript is peer-reviewed, and we did not compile or check the Lean proof; MathDB records Problem~\#315983 as \emph{claimed solved, unverified} \cite{mathdb-315983}. This exposition separates established results from unverified claims using four explicit labels---{\lblClassical}, {\lblPaper}, {\lblLean}, and {\lblInterp}---compares the exact problem formulations across MathDB, both preprints, and Lean, explains the core mechanisms of both claimed proofs, maps the October manuscript to its Lean modules, and records structural discrepancies and open caveats.
+\end{abstract}
+
+\tableofcontents
+\vspace{4pt}
+
+\input{sections/sec1-intro}
+\input{sections/sec2-history}
+\input{sections/sec3-statements}
+\input{sections/sec4-kakeya4}
+\input{sections/sec5-localsmoothing}
+\input{sections/sec6-leanmap}
+\input{sections/sec7-status}
+
+\medskip\noindent\textit{Prepared with the assistance of AI.}
+
+\begin{multicols}{2}
+{\scriptsize
+\bibliographystyle{plainnat}
+\bibliography{refs}
+}
+\end{multicols}
+
+\end{document}

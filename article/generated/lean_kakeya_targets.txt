@@ -1,0 +1,13 @@
+/-- Kakeya maximal bounds with every positive epsilon loss, uniformly in scale. -/
+theorem kakeya_maximal :
+    ∀ n : ℕ, 2 ≤ n → ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
+      ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ f : Space n → ℂ, MemLp f n →
+        MemLp (kakeyaMaximal δ f) n (sphereMeasure n) ∧
+        eLpNorm (kakeyaMaximal δ f) n (sphereMeasure n) ≤
+          ENNReal.ofReal (C * δ ^ (-ε)) * eLpNorm f n volume := by
+  sorry
+
+/-- Every Kakeya set has full Hausdorff dimension; no measurability is assumed. -/
+theorem kakeya :
+    ∀ n : ℕ, 2 ≤ n → ∀ F : Set (Space n), IsKakeyaSet F → dimH F = n := by
+  sorry
