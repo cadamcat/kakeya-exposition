@@ -34,28 +34,13 @@
 
 % Color palette
 \definecolor{inkblue}{HTML}{144A68}
-\definecolor{classicalbg}{HTML}{EBF3F8}
-\definecolor{classicalfg}{HTML}{12425D}
-\definecolor{paperbg}{HTML}{FDF2E4}
-\definecolor{paperfg}{HTML}{8A4608}
-\definecolor{leanbg}{HTML}{EAF5EC}
-\definecolor{leanfg}{HTML}{1B5E2E}
-\definecolor{interpbg}{HTML}{F2EEF8}
-\definecolor{interpfg}{HTML}{4B2C7A}
+\definecolor{figbluebg}{HTML}{EBF3F8}
+\definecolor{figorangebg}{HTML}{FDF2E4}
+\definecolor{figorangefg}{HTML}{8A4608}
+\definecolor{figgreenbg}{HTML}{EAF5EC}
+\definecolor{figgreenfg}{HTML}{1B5E2E}
 \definecolor{codebg}{HTML}{F7F8FA}
 \definecolor{codeborder}{HTML}{CBD5E1}
-
-% Claim status badges (the main claims carry one of these four labels)
-\newcommand{\tagclassical}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=classicalbg,colframe=classicalfg!35,arc=2pt]{\textcolor{classicalfg}{\textsf{\textbf{Classical}}}}}}
-\newcommand{\tagpaper}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=paperbg,colframe=paperfg!35,arc=2pt]{\textcolor{paperfg}{\textsf{\textbf{Paper claim}}}}}}
-\newcommand{\taglean}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=leanbg,colframe=leanfg!35,arc=2pt]{\textcolor{leanfg}{\textsf{\textbf{Stated in the Lean source}}}}}}
-\newcommand{\taginterp}{\,{\small\tcbox[on line,boxsep=1.2pt,left=3pt,right=3pt,top=0.8pt,bottom=0.8pt,colback=interpbg,colframe=interpfg!35,arc=2pt]{\textcolor{interpfg}{\textsf{\textbf{Interpretation}}}}}}
-
-% Inline shorthand for tables
-\newcommand{\lblClassical}{\textcolor{classicalfg}{\textsf{\textbf{Classical}}}}
-\newcommand{\lblPaper}{\textcolor{paperfg}{\textsf{\textbf{Paper claim}}}}
-\newcommand{\lblLean}{\textcolor{leanfg}{\textsf{\textbf{Stated in the Lean source}}}}
-\newcommand{\lblInterp}{\textcolor{interpfg}{\textsf{\textbf{Interpretation}}}}
 
 % Manuscript source-line citation macros (second argument checked mechanically, not printed)
 \providecommand{\sourcepath}[1]{}
@@ -119,14 +104,16 @@
 \title{The Kakeya set conjecture in dimensions \texorpdfstring{$n \ge 4$}{n >= 4}\\[0.4em]
   \large OpenAI's 2026 preprints and their Lean statements}
 \author{Yao Xu}
-\date{Version 1.1, 24 December 2026}
+\date{Version 1.2, 25 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-Two OpenAI preprints released in autumn 2026 claim resolutions of the Euclidean Kakeya set conjecture in dimensions $n \ge 4$: a 175-page geometric proof for $n=4$ \kfoursrc{Theorem~1.1, p.~3}{109-114} (September~24, 2026) and a 59-page PDE proof of Sogge's Euclidean local smoothing conjecture in all dimensions $n \ge 2$ \lssrc{Theorem~1.1, p.~1}{29-33} (October~25, 2026), which implies the Kakeya maximal and Hausdorff-dimension conjectures \lssrc{Corollary~9.1, p.~27}{1524-1531} as well as global spherical and truncated-cone restriction \lssrc{Corollary~9.3, pp.~28--29}{1599-1611}, Bochner--Riesz means \lssrc{Theorem~10.1, p.~32}{1814-1821}, Stein's square function \lssrc{Theorem~11.1, p.~34}{1912-1917}, and paraboloid extension and Schr\"odinger local smoothing \lssrc{Corollary~12.1, p.~37}{2090-2107}. The repository \texttt{openai/math} (commit \texttt{25d68c07}) contains a Lean~4 development of local smoothing and its consequences, including \texttt{kakeya}; its documentation names the October manuscript and a second preprint, on the three-dimensional wave equation, as accompanying papers \cite{openai-math-repo}. The September four-dimensional argument is not formalized there. Neither manuscript is peer-reviewed, and we did not compile or check the Lean proof; MathDB records Problem~\#315983 as \emph{claimed solved, unverified} \cite{mathdb-315983}. This exposition separates established results from unverified claims using four explicit labels---{\lblClassical}, {\lblPaper}, {\lblLean}, and {\lblInterp}---compares the exact problem formulations across MathDB, both preprints, and Lean, explains the core mechanisms of both claimed proofs, maps the October manuscript to its Lean modules, and records structural discrepancies and open caveats.
+The Kakeya set conjecture says that a set in $\RR^n$ containing a unit line segment in every direction has Hausdorff dimension $n$. Davies proved it for $n=2$, and Wang and Zahl for $n=3$. In autumn 2026 OpenAI released two preprints that claim every remaining case, by unrelated methods. The first, dated September~24, is a 175-page geometric argument for $n=4$ \kfoursrc{Theorem~1.1, p.~3}{109-114}. The second, dated October~25, is a 59-page argument for Sogge's local smoothing conjecture for the Euclidean wave equation in every dimension $n \ge 2$ \lssrc{Theorem~1.1, p.~1}{29-33}. From that one estimate it derives the Kakeya maximal and Hausdorff-dimension conjectures \lssrc{Corollary~9.1, p.~27}{1524-1531}, Fourier restriction for the sphere and the truncated cone \lssrc{Corollary~9.3, pp.~28--29}{1599-1611}, and bounds for Bochner--Riesz means \lssrc{Theorem~10.1, p.~32}{1814-1821}, Stein's square function \lssrc{Theorem~11.1, p.~34}{1912-1917}, and paraboloid extension and Schr\"odinger waves \lssrc{Corollary~12.1, p.~37}{2090-2107}. OpenAI's repository \texttt{openai/math} contains Lean~4 source for local smoothing and its consequences, including a theorem \texttt{kakeya}, but nothing for the September argument \cite{openai-math-repo}.
+
+This article explains the problem and its history, sets the statements in MathDB Problem~\#315983, the two preprints, and the Lean source side by side, describes the main ideas of both arguments, and matches the steps of the October manuscript with Lean declarations, noting where the two differ. We did not referee either argument, and we did not compile or check the Lean proof. As of December~23, 2026, MathDB lists the problem as \emph{claimed solved, unverified} \cite{mathdb-315983}.
 \end{abstract}
 
 \tableofcontents

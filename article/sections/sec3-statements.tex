@@ -1,10 +1,10 @@
 \section{Exact Statements and Correspondence Across Sources}\label{sec:statements}
 
-The Kakeya set conjecture is formulated in four primary sources relevant to MathDB Problem~\#315983: MathDB's own record, OpenAI's September~24 manuscript ($n=4$), OpenAI's October~25 manuscript ($n \ge 2$), and the Lean~4 Comparator challenge in \texttt{openai/math} (commit \texttt{25d68c07}). The formulations differ in one point of notation (segment centering) and in their hypotheses (compactness of the set, and the range of $n$). This section records each exact statement and verifies which of them imply MathDB's {\taginterp}.
+The Kakeya set conjecture is formulated in four primary sources relevant to MathDB Problem~\#315983: MathDB's own record, OpenAI's September~24 manuscript ($n=4$), OpenAI's October~25 manuscript ($n \ge 2$), and the Lean~4 Comparator challenge in \texttt{openai/math} (commit \texttt{25d68c07}). The formulations differ in one point of notation (segment centering) and in their hypotheses (compactness of the set, and the range of $n$). This section quotes each statement and checks which of them imply MathDB's.
 
 \subsection{MathDB Problem \#315983}\label{subsec:mathdb-stmt}
 
-MathDB Problem~\#315983 (public ID \texttt{icb91b80e66d}; status \emph{claimed solved, unverified}) states the open conjecture as follows \cite{mathdb-315983}:
+MathDB Problem~\#315983 (public ID \texttt{icb91b80e66d}) states the conjecture as follows \cite{mathdb-315983}:
 \begin{quote}
   A \textbf{Kakeya set}, also called a Besicovitch set, is a compact set $E \subseteq \RR^n$ that contains a unit line segment in every direction. That is, for every $e \in S^{n-1}$ there is an $a \in \RR^n$ with $\{a+te : 0 \le t \le 1\} \subseteq E$.\\
   \textbf{Conjecture.} For every integer $n \ge 4$, every Kakeya set $E \subseteq \RR^n$ has Hausdorff dimension $n$: $\dim_H E = n$.
@@ -13,20 +13,24 @@ The problem statement also mentions a stronger conjecture on the Kakeya maximal 
 \[
   \Bigl\|\sup_{T \ni x}\frac{1}{|T|}\int_T |f|\Bigr\|_{L^n(\RR^n)} \le C_\varepsilon\,\delta^{-\varepsilon}\|f\|_{L^n(\RR^n)},
 \]
-where the supremum runs over $1 \times \delta$ tubes $T$ containing $x$ \cite{mathdb-315983}. Strictly speaking, the displayed operator is the \emph{Nikodym} maximal function $N_\delta f(x)$ of \eqref{eq:nikodym-maximal-def} rather than the directional Kakeya maximal function $K_\delta f(\omega)$ of \eqref{eq:kakeya-maximal-def} {\taginterp}. Because the $L^n$ Kakeya and Nikodym maximal conjectures, each with arbitrary $\delta^{-\varepsilon}$ loss, are equivalent \cite[Theorem~4.10]{Tao1999} {\tagclassical}, this slip in terminology does not change which conjecture is meant, though it matters when comparing formulas against the Lean target \texttt{kakeya\_maximal}.
+where the supremum runs over $1 \times \delta$ tubes $T$ containing $x$ \cite{mathdb-315983}. The displayed operator is the \emph{Nikodym} maximal function $N_\delta f(x)$ of \eqref{eq:nikodym-maximal-def} rather than the directional Kakeya maximal function $K_\delta f(\omega)$ of \eqref{eq:kakeya-maximal-def}. Because the $L^n$ Kakeya and Nikodym maximal conjectures, each with arbitrary $\delta^{-\varepsilon}$ loss, are equivalent \cite[Theorem~4.10]{Tao1999}, this slip in terminology does not change which conjecture is meant, though it matters when comparing formulas against the Lean target \texttt{kakeya\_maximal}.
 
 \subsection{Statements in OpenAI's two 2026 manuscripts}\label{subsec:manuscript-stmts}
 
+The September~24 manuscript states one main theorem.
+
 \begin{theorem}[September~24 manuscript: four-dimensional Kakeya \kfoursrc{Theorem~1.1, p.~3}{109-114}]
 \label{thm:k4-main}
-{\tagpaper} Let $K \subset \RR^4$. Suppose that for every $e \in S^3$ there is a point $a_e \in \RR^4$ such that $\{a_e + t e : 0 \le t \le 1\} \subset K$. Then $\dimH(K) = 4$.
+Let $K \subset \RR^4$. Suppose that for every $e \in S^3$ there is a point $a_e \in \RR^4$ such that $\{a_e + t e : 0 \le t \le 1\} \subset K$. Then $\dimH(K) = 4$.
 \end{theorem}
 
-No compactness or measurability assumption is imposed on $K$, and no measurability, packing-dimension, or stickiness condition is imposed on the family of witnessing segments \kfoursrc{Section~1, p.~3}{104-118}, \kfoursrc{Section~10.8, p.~168}{9038-9062} {\tagpaper}. This manuscript claims only the Hausdorff-dimension statement in $\RR^4$ (plus packing/Minkowski, projection $\dimH(E) \ge 4$ for $E \subset \RR^d$ with $d \ge 4$, arbitrary direction sets, 4D constant-curvature Nikodym sets, and curved-Kakeya corollaries in \kfoursrc{Section~11, pp.~168--173}{9063-9302}); it does \emph{not} claim the 4D Kakeya maximal conjecture.
+No compactness or measurability assumption is imposed on $K$, and no measurability, packing-dimension, or stickiness condition is imposed on the family of witnessing segments \kfoursrc{Section~1, p.~3}{104-118}, \kfoursrc{Section~10.8, p.~168}{9038-9062}. The manuscript claims only the Hausdorff-dimension statement in $\RR^4$ (plus packing/Minkowski, projection $\dimH(E) \ge 4$ for $E \subset \RR^d$ with $d \ge 4$, arbitrary direction sets, 4D constant-curvature Nikodym sets, and curved-Kakeya corollaries in \kfoursrc{Section~11, pp.~168--173}{9063-9302}); it does not claim the 4D Kakeya maximal conjecture.
+
+From the October~25 manuscript we collect three statements: its key estimate at one frequency, the local smoothing theorem, and the consequences for Kakeya sets.
 
 \begin{theorem}[October~25 manuscript: local smoothing and Kakeya \lssrc{Theorem~1.1, p.~1}{29-34}, \lssrc{Theorem~1.2, p.~4}{168-173}, \lssrc{Corollary~9.1, p.~27}{1524-1532}]
 \label{thm:ls-main}
-{\tagpaper} Let $n \ge 2$, $\pc = 2n/(n-1)$, $I = [1,2]$, $J = (1-\Delta)^{1/2}$, and $s_+(p) = \max\{0, (n-1)/2 - n/p\}$.
+Let $n \ge 2$, $\pc = 2n/(n-1)$, $I = [1,2]$, $J = (1-\Delta)^{1/2}$, and $s_+(p) = \max\{0, (n-1)/2 - n/p\}$.
 \begin{enumerate}
   \item \emph{Critical annular estimate}: for $\varphi \in C_c^\infty(\RR^n \setminus \{0\})$ and $N \ge 2$,
   \[
@@ -48,29 +52,29 @@ No compactness or measurability assumption is imposed on $K$, and no measurabili
 
 \subsection{Exact statements in the Lean~4 source}\label{subsec:lean-stmts}
 
-In \texttt{openai/math} (commit \texttt{25d68c07}, Lean~4 \texttt{v4.34.1}), the Comparator framework pairs a standalone Mathlib-only challenge file \path{lean/ComparatorChallenges/LocalSmoothing.lean} (whose theorem bodies are \texttt{sorry}) with a configuration file \path{lean/ComparatorChallenges/LocalSmoothing.json} and a solution module \path{lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean} \cite{openai-math-repo} {\taglean}. The Lean excerpts below are verbatim copies; \path{article/generated/manifest.json} in this article's source gives the file and line range of each.
+In \texttt{openai/math} (commit \texttt{25d68c07}, Lean~4 \texttt{v4.34.1}), the Comparator framework pairs a standalone Mathlib-only challenge file \path{lean/ComparatorChallenges/LocalSmoothing.lean} (whose theorem bodies are \texttt{sorry}) with a configuration file \path{lean/ComparatorChallenges/LocalSmoothing.json} and a solution module \path{lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean} \cite{openai-math-repo}. The Lean excerpts below are verbatim copies; \path{article/generated/manifest.json} in this article's source gives the file and line range of each.
 
-\leanexcerpt{Extracted from \texttt{lean/ComparatorChallenges/LocalSmoothing.lean}, lines 54--66 ({\lblLean})}{generated/lean_kakeya_defs.txt}
+\leanexcerpt{Extracted from \texttt{lean/ComparatorChallenges/LocalSmoothing.lean}, lines 54--66}{generated/lean_kakeya_defs.txt}
 
-\leanexcerpt{Extracted from \texttt{lean/ComparatorChallenges/LocalSmoothing.lean}, lines 119--131 ({\lblLean})}{generated/lean_kakeya_targets.txt}
+\leanexcerpt{Extracted from \texttt{lean/ComparatorChallenges/LocalSmoothing.lean}, lines 119--131}{generated/lean_kakeya_targets.txt}
 
-Here \texttt{Space n} is \texttt{EuclideanSpace ℝ (Fin n)}, \texttt{sphereMeasure n} is \texttt{(volume : Measure (Space n)).toSphere.map Subtype.val}, and \texttt{dimH} is Mathlib's covering Hausdorff dimension taking values in $\RR_{\ge 0} \cup \{\infty\}$ (so \texttt{dimH F = n} compares against the coercion of $n : \NN$). In the solution file \texttt{Comparator.lean}, both \texttt{kakeya\_maximal} and \texttt{kakeya} delegate directly to \path{OAI.MeasureTheory.Kakeya} (shown for \texttt{kakeya}; \texttt{kakeya\_maximal} similarly uses \texttt{exact} \path{OAI.MeasureTheory.Kakeya.kakeya_maximal}) {\taglean}:
+Here \texttt{Space n} is \texttt{EuclideanSpace ℝ (Fin n)}, \texttt{sphereMeasure n} is \texttt{(volume : Measure (Space n)).toSphere.map Subtype.val}, and \texttt{dimH} is Mathlib's covering Hausdorff dimension taking values in $\RR_{\ge 0} \cup \{\infty\}$ (so \texttt{dimH F = n} compares against the coercion of $n : \NN$). In the solution file \texttt{Comparator.lean}, both \texttt{kakeya\_maximal} and \texttt{kakeya} delegate directly to \path{OAI.MeasureTheory.Kakeya} (shown for \texttt{kakeya}; \texttt{kakeya\_maximal} similarly uses \texttt{exact} \path{OAI.MeasureTheory.Kakeya.kakeya_maximal}):
 
-\leanexcerpt{Extracted from \texttt{lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean}, lines 129--132 ({\lblLean})}{generated/lean_comparator_proofs.txt}
+\leanexcerpt{Extracted from \texttt{lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean}, lines 129--132}{generated/lean_comparator_proofs.txt}
 
-The JSON configuration \path{lean/ComparatorChallenges/LocalSmoothing.json} specifies six target theorems---namely \path{euclidean_local_smoothing}, \path{bochner_riesz}, \path{spherical_restriction}, \path{kakeya_maximal}, \path{kakeya}, and \path{stein_square}---and restricts the permitted axioms to the three standard Lean/Mathlib axioms \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice} {\taglean}:
+The JSON configuration \path{lean/ComparatorChallenges/LocalSmoothing.json} specifies six target theorems---namely \path{euclidean_local_smoothing}, \path{bochner_riesz}, \path{spherical_restriction}, \path{kakeya_maximal}, \path{kakeya}, and \path{stein_square}---and restricts the permitted axioms to the three standard Lean/Mathlib axioms \texttt{propext}, \texttt{Quot.sound}, and \texttt{Classical.choice}:
 
-\leanexcerpt{Extracted from \texttt{lean/ComparatorChallenges/LocalSmoothing.json}, lines 1--17 ({\lblLean})}{generated/lean_comparator_json.txt}
+\leanexcerpt{Extracted from \texttt{lean/ComparatorChallenges/LocalSmoothing.json}, lines 1--17}{generated/lean_comparator_json.txt}
 
 \subsection{Correspondence table and comparison of formulations}\label{subsec:correspondence}
 
-Table~\ref{tab:correspondence} places the four formulations side by side. One notational difference (item~1) and two differences in hypotheses (items~2 and~3) require comment {\taginterp}:
+Table~\ref{tab:correspondence} places the four formulations side by side. One notational difference (item~1) and two differences in hypotheses (items~2 and~3) require comment:
 \begin{enumerate}
   \item \emph{Centered vs.\ endpoint-anchored unit segments}: MathDB and the September~24 manuscript write $\{a + te : 0 \le t \le 1\}$, whereas the October~25 proof \lssrc{Section~9.2, p.~29}{1643-1652} and Lean's \texttt{unitSegment} use $\{x + s\omega : -1/2 \le s \le 1/2\}$. Setting $x = a + \frac{1}{2}\omega$ and $s = t - \frac{1}{2}$ identifies the two sets identically: $\{a + t\omega : t \in [0,1]\} = \{x + s\omega : s \in [-1/2,1/2]\}$. Thus \texttt{IsKakeyaSet F} holds if and only if $F$ contains a unit segment in every direction under the $[0,1]$ convention.
   \item \emph{No compactness or measurability assumption}: MathDB requires $E$ to be compact, whereas both OpenAI manuscripts and Lean's \texttt{kakeya} apply to an arbitrary subset $F \subset \RR^n$ with no compactness, Borel, or Lebesgue-measurability assumption. Because Hausdorff outer measure $\mathcal{H}^s$ and Mathlib's \texttt{dimH} are defined for arbitrary subsets via countable covers, removing compactness strictly strengthens the statement within each theorem's dimension range: the October~25 manuscript and Lean's \texttt{kakeya} immediately imply MathDB's compact conjecture for all $n \ge 4$, whereas the September~24 manuscript implies MathDB's compact case only at $n = 4$.
   \item \emph{Dimension range ($n \ge 2$ vs.\ $n \ge 4$)}: Lean's \texttt{kakeya} and the October~25 manuscript quantify over all integers $n \ge 2$, which includes MathDB's open range $n \ge 4$ as well as the classical cases $n = 2, 3$. (By contrast, the September~24 manuscript covers only $n = 4$, giving only the projection lower bound $\dimH(E) \ge 4$ for $n \ge 5$ \kfoursrc{Section~11.2, p.~169}{9080-9088}.)
 \end{enumerate}
-The \emph{maximal} statements also differ in strength: the October~25 manuscript asserts an explicit logarithmic rate $[\log(2/\delta)]^{4/\pc}$ \lssrc{Corollary~9.1, p.~27}{1524-1532}, whereas Lean's Comparator target \texttt{kakeya\_maximal} states the classical $\delta^{-\varepsilon}$ bound for every $\varepsilon > 0$ (a separate Lean file \texttt{OAI/MeasureTheory/Kakeya/Logarithmic.lean} states a weaker explicit logarithmic bound for tube-union volume; see Section~\ref{sec:leanmap}) {\taglean}.
+The \emph{maximal} statements also differ in strength: the October~25 manuscript asserts an explicit logarithmic rate $[\log(2/\delta)]^{4/\pc}$ \lssrc{Corollary~9.1, p.~27}{1524-1532}, whereas Lean's Comparator target \texttt{kakeya\_maximal} states the classical $\delta^{-\varepsilon}$ bound for every $\varepsilon > 0$ (a separate Lean file \texttt{OAI/MeasureTheory/Kakeya/Logarithmic.lean} states a weaker explicit logarithmic bound for tube-union volume; see Section~\ref{sec:leanmap}).
 
 \begin{table}[t]
 \centering
@@ -80,7 +84,7 @@ The \emph{maximal} statements also differ in strength: the October~25 manuscript
 \toprule
 \textbf{Feature} & \textbf{MathDB \#315983} \cite{mathdb-315983} & \textbf{Sept~24 MS} \cite{openai-kakeya4} & \textbf{Oct~25 MS} \cite{openai-localsmoothing} & \textbf{Lean~4 \texttt{Comparator}} \cite{openai-math-repo} \\
 \midrule
-Epistemic status & Open conjecture (\emph{claimed solved, unverified}) & \lblPaper & \lblPaper & \lblLean \\
+Kind of source & Problem record & Preprint claiming a proof & Preprint claiming a proof & Lean source \\
 Dimension $n$ & $n \ge 4$ & $n = 4$ (gives $\ge 4$ for $n\ge 5$) & all $n \ge 2$ & \texttt{∀ n : ℕ, 2 ≤ n} \\
 Ambient space & $\RR^n$ & $\RR^4$ & $\RR^n$ & \texttt{EuclideanSpace ℝ (Fin n)} \\
 Unit segment & $\{a+te : t\in[0,1]\}$ & $\{a_e+te : t\in[0,1]\}$ & $x + [-1/2,1/2]\omega$ & \texttt{unitSegment ω x} ($t \in [-1/2,1/2]$) \\
